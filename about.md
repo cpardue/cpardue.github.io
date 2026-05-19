@@ -5,7 +5,7 @@ title: "about"
 
 <span class="prompt">user@chris-pardue:~$ whoami</span>
 
-Chris Pardue - Father, husband, war vet in my former life and cybersecurity guy in the current one.
+Chris Pardue. Father, husband, war vet in my former life, cybersecurity guy in the current one.
 
 <span class="prompt">user@chris-pardue:~$ cat /etc/bio.conf</span>
 
