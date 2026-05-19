@@ -8,7 +8,7 @@
 
 body {
   background-color: #0a0a0a;
-  color: #00ff41;
+  color: #e8e4d9;
   font-family: 'Ubuntu Mono', 'Consolas', 'Courier New', monospace;
   font-size: 14px;
   line-height: 1.6;
@@ -18,7 +18,7 @@ body {
 .terminal {
   max-width: 800px;
   margin: 40px auto;
-  border: 1px solid #00ff41;
+  border: 1px solid #e8e4d9;
   background-color: #0c0c0c;
 }
 
@@ -35,7 +35,7 @@ body {
 }
 
 .prompt {
-  color: #00ff41;
+  color: #e8e4d9;
 }
 
 .prompt::before {
@@ -43,7 +43,7 @@ body {
 }
 
 .ascii-art {
-  color: #00ff41;
+  color: #e8e4d9;
   font-size: 12px;
   line-height: 1.2;
   margin-bottom: 16px;
@@ -52,13 +52,13 @@ body {
 }
 
 .info-block p {
-  color: #33ff00;
+  color: #e8e4d9;
   margin: 4px 0;
 }
 
 .post-list {
   margin-top: 8px;
-  border-left: 2px solid #00ff41;
+  border-left: 2px solid #e8e4d9;
   padding-left: 16px;
 }
 
@@ -76,7 +76,7 @@ body {
 }
 
 .post-link {
-  color: #00ff41;
+  color: #e8e4d9;
   text-decoration: none;
 }
 
@@ -87,7 +87,7 @@ body {
 
 .cursor {
   animation: blink 1s step-end infinite;
-  color: #00ff41;
+  color: #e8e4d9;
 }
 
 @keyframes blink {
@@ -99,13 +99,13 @@ body {
 .post-content {
   max-width: 800px;
   margin: 40px auto;
-  color: #00ff41;
+  color: #e8e4d9;
 }
 
 .post-content h1,
 .post-content h2,
 .post-content h3 {
-  color: #00ff41;
+  color: #e8e4d9;
   margin: 24px 0 12px 0;
   font-family: 'Ubuntu Mono', 'Consolas', monospace;
 }
@@ -125,7 +125,7 @@ body {
 }
 
 .post-content a {
-  color: #33ff00;
+  color: #c9c5b7;
   text-decoration: none;
 }
 
@@ -153,11 +153,11 @@ body {
 .post-content pre code {
   background: none;
   padding: 0;
-  color: #00ff41;
+  color: #e8e4d9;
 }
 
 .post-content blockquote {
-  border-left: 3px solid #00ff41;
+  border-left: 3px solid #e8e4d9;
   margin: 12px 0;
   padding: 4px 16px;
   color: #888;
@@ -188,7 +188,7 @@ body {
 }
 
 .nav-bar a {
-  color: #00ff41;
+  color: #e8e4d9;
   text-decoration: none;
   margin-right: 16px;
 }
@@ -202,7 +202,7 @@ body {
 .about-content {
   max-width: 800px;
   margin: 40px auto;
-  color: #00ff41;
+  color: #e8e4d9;
 }
 
 /* Footer */
@@ -223,5 +223,5 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #00ff41;
+  background: #e8e4d9;
 }
