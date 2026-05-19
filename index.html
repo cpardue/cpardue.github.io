@@ -1,0 +1,59 @@
+---
+layout: default
+title: "chris@pardue:~$"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site.title }}</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="terminal">
+    <div class="terminal-header">
+      <span class="prompt">user@chris-pardue:~$ neofetch</span>
+    </div>
+    <div class="terminal-body">
+      <pre class="ascii-art">
+   ___      chris@chris-pardue.com
+  /   \     ---------------
+ | ^-^ |    OS: Linux (Ubuntu Server)
+  \___/    Shell: jekyll (GitHub Pages)
+ /|o|o|\   Theme: Ubuntu CLI v1.0.0
+  \' -- '/  Site: chris-pardue.com
+   \\ //    Uptime: {{ "now" | date: "%Y-%m-%d" }}
+</pre>
+      <div class="info-block">
+        <p>> Welcome to my personal blog.</p>
+        <p>> Systems, code, and notes from the terminal.</p>
+        <br>
+        <span class="prompt">user@chris-pardue:~$ ls -la /var/www/blog/posts/</span>
+      </div>
+
+      {% if site.posts.size > 0 %}
+      <div class="post-list">
+        {% for post in site.posts limit:10 %}
+        <div class="post-entry">
+          <span class="post-date">{{ post.date | date:"%Y-%m-%d" }}</span>
+          <a href="{{ post.url | prepend: site.baseurl }}" class="post-link">{{ post.title }}</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="post-list">
+        <div class="post-entry">
+          <span class="post-date">2026-05-19</span>
+          <a href="/welcome/" class="post-link">welcome-to-my-blog.md</a>
+        </div>
+      </div>
+      {% endif %}
+
+      <br>
+      <span class="prompt">user@chris-pardue:~$ _</span>
+      <span class="cursor">█</span>
+    </div>
+  </div>
+</body>
+</html>
