@@ -5,14 +5,14 @@ title: "about"
 
 <span class="prompt">user@chris-pardue:~$ whoami</span>
 
-Chris Pardue. Father, husband, war vet in my former life and cybersecurity guy in the current one.
+Chris Pardue - Father, husband, war vet in my former life and cybersecurity guy in the current one.
 
 <span class="prompt">user@chris-pardue:~$ cat /etc/bio.conf</span>
 
 - **Focus:** Currently Cisco Email and Web Proxy SME
 - **Location:** United States
-- **Stack:** Python, CLI, and AI SLOP
-- **Philosophy:** It it's AI slop and I can automate it, it should go here.
+- **Stack:** Python, CLI, and [[AI SLOP]]
+- **Philosophy:** If it's AI slop and I can automate it, it should go here.
 
 <span class="prompt">user@chris-pardue:~$ ls /var/www/blog/pages/</span>
 
