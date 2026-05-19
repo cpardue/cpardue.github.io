@@ -76,12 +76,12 @@ body {
 }
 
 .post-link {
-  color: #e8e4d9;
+  color: #0368cb;
   text-decoration: none;
 }
 
 .post-link:hover {
-  color: #fff;
+  color: #ff0000;
   text-decoration: underline;
 }
 
@@ -125,12 +125,12 @@ body {
 }
 
 .post-content a {
-  color: #c9c5b7;
+  color: #0368cb;
   text-decoration: none;
 }
 
 .post-content a:hover {
-  color: #fff;
+  color: #ff0000;
   text-decoration: underline;
 }
 
@@ -188,13 +188,13 @@ body {
 }
 
 .nav-bar a {
-  color: #e8e4d9;
+  color: #0368cb;
   text-decoration: none;
   margin-right: 16px;
 }
 
 .nav-bar a:hover {
-  color: #fff;
+  color: #ff0000;
   text-decoration: underline;
 }
 
