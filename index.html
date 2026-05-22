@@ -394,7 +394,7 @@
         <span class="pause-badge">⏸ PAUSED</span>
       </div>
     </div>
-    
+
     <article class="article">
       <p class="lede">
         Every local-LLM benchmark reports throughput: <em>"47 tok/s on an M3,"</em>
@@ -447,7 +447,7 @@
     </article>
   </div>
 
-<script>
+<script type="module">
 "use strict";
 
 const MIN_RATE   = 0.05;
@@ -457,32 +457,23 @@ const MAX_NODES   = 5000;
 const TRIM_TO     = 3500;
 const MAX_PER_FRAME = 300;
 
-const TEXT1 = (`loris ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum`
-).split(" ");
+const PAGE_FILES = [
+  "page1.txt","page2.txt","page3.txt","page4.txt",
+  "page5.txt","page6.txt","page7.txt","page8.txt","page9.txt"
+];
 
-const TEXT2 = (`dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur`
-).split(" ");
-
-const TEXT3 = (`sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat`
-).split(" ");
-
-const TEXT4 = (`excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip`
-).split(" ");
-
-const TEXT5 = (`ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit`
-).split(" ");
-
-const TEXT6 = (`anim id est laborum sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat`
-).split(" ");
-
-const TEXT7 = (`nullam pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea`
-).split(" ");
-
-const TEXT8 = (`commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed do eiusmod tempor incididunt ut labore et dolore magna`
-).split(" ");
-
-const TEXT9 = (`aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt`
-).split(" ");
+const TEXTS = await Promise.all(
+  PAGE_FILES.map(f => fetch(f).then(r => r.text()))
+);
+const TEXT1 = TEXTS[0].split(" ");
+const TEXT2 = TEXTS[1].split(" ");
+const TEXT3 = TEXTS[2].split(" ");
+const TEXT4 = TEXTS[3].split(" ");
+const TEXT5 = TEXTS[4].split(" ");
+const TEXT6 = TEXTS[5].split(" ");
+const TEXT7 = TEXTS[6].split(" ");
+const TEXT8 = TEXTS[7].split(" ");
+const TEXT9 = TEXTS[8].split(" ");
 
 function* proseTokens(textArray) {
   let i = 0;
@@ -712,14 +703,18 @@ document.getElementById("shareBtn").addEventListener("click", async (e) => {
 
 // ---- init ----
 
-const urlParams = new URLSearchParams(location.search);
-const urlMode  = urlParams.get("mode");
-const urlRate  = parseFloat(urlParams.get("rate"));
-const initialMode = (urlMode && GENERATORS[urlMode]) ? urlMode : "page1";
-const initialRate = !isNaN(urlRate) ? urlRate : 30;
+function initApp() {
+  const urlParams = new URLSearchParams(location.search);
+  const urlMode  = urlParams.get("mode");
+  const urlRate  = parseFloat(urlParams.get("rate"));
+  const initialMode = (urlMode && GENERATORS[urlMode]) ? urlMode : "page1";
+  const initialRate = !isNaN(urlRate) ? urlRate : 30;
 
-setRate(initialRate);
-setMode(initialMode);
+  setRate(initialRate);
+  setMode(initialMode);
+}
+
+initApp();
 </script>
 </body>
 </html>
