@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visit the shop for non-AI slop</title>
+<title>TinyNods — Visit the shop for non-AI slop</title>
 
 <!-- Google Analytics: placeholder -->
 <style>
@@ -345,7 +345,7 @@
 <body>
   <div class="container">
     <header>
-      <h1><span class="cursor">▍</span>chris-pardue.com</h1>
+      <h1><span class="cursor">▍</span>tokenspeed</h1>
       <div class="tagline">
         forked from github.com/MikeVeerman/tokenspeed&nbsp;·&nbsp;
         <a class="repo-link" href="https://tinynods.com" target="_blank" rel="noopener">SHOP</a>
@@ -361,6 +361,11 @@
       <button class="pill" data-mode="page2"><kbd>2</kbd>Page2</button>
       <button class="pill" data-mode="page3"><kbd>3</kbd>Page3</button>
       <button class="pill" data-mode="page4"><kbd>4</kbd>Page4</button>
+      <button class="pill" data-mode="page5"><kbd>5</kbd>Page5</button>
+      <button class="pill" data-mode="page6"><kbd>6</kbd>Page6</button>
+      <button class="pill" data-mode="page7"><kbd>7</kbd>Page7</button>
+      <button class="pill" data-mode="page8"><kbd>8</kbd>Page8</button>
+      <button class="pill" data-mode="page9"><kbd>9</kbd>Page9</button>
     </div>
 
     <div class="rate-bar">
@@ -381,7 +386,7 @@
       <div>
         <kbd>space</kbd> pause &nbsp;·&nbsp;
         <kbd>+</kbd> / <kbd>−</kbd> adjust &nbsp;·&nbsp;
-        <kbd>c</kbd> / <kbd>t</kbd> / <kbd>h</kbd> / <kbd>a</kbd> mode &nbsp;·&nbsp;
+         <kbd>1</kbd>–<kbd>9</kbd> mode &nbsp;·&nbsp;
         <kbd>n</kbd> counter
       </div>
       <div class="footer-right">
@@ -389,6 +394,57 @@
         <span class="pause-badge">⏸ PAUSED</span>
       </div>
     </div>
+    
+    <article class="article">
+      <p class="lede">
+        Every local-LLM benchmark reports throughput: <em>"47 tok/s on an M3,"</em>
+        <em>"180 tok/s on a 4090,"</em> <em>"500 tok/s on Groq."</em>
+        Unless you've actually watched tokens stream at those rates, the numbers are
+        hard to internalize. This is the rendering.
+      </p>
+
+      <h3>Four modes</h3>
+      <ul>
+        <li><strong>code</strong> — syntax-highlighted pseudo-code, the most common thing you watch stream out of an LLM.</li>
+        <li><strong>text</strong> — lorem ipsum prose, for the chat/answer case.</li>
+        <li><strong>think</strong> — dim-italic reasoning sentences alternating with code, mimicking a reasoning model thinking out loud.</li>
+        <li><strong>agent</strong> — alternating tool calls and code generation with processing pauses, simulating an AI coding agent.</li>
+      </ul>
+
+      <h3>What to try</h3>
+      <p>
+        Start at the default <kbd>30</kbd> and read along. Then hit
+        <kbd>1</kbd> (5 tok/s — Raspberry-Pi-class local model),
+        <kbd>5</kbd> (60 tok/s — typical hosted Claude or GPT),
+        <kbd>7</kbd> (200 tok/s — Groq territory),
+        <kbd>9</kbd> (800 tok/s — Cerebras-class, where the bottleneck is your eyeballs).
+      </p>
+      <p>
+        Now switch between <kbd>c</kbd> and <kbd>t</kbd> at the same rate.
+        The difference is striking — and intentional.
+      </p>
+
+      <h3>What counts as a token</h3>
+      <p>
+        This approximates BPE-style tokenization, not any vendor-specific encoder
+        (<code>tiktoken</code>, Claude's tokenizer, etc. — those disagree in the
+        details anyway).
+      </p>
+      <p>
+        Short words are often one token; longer identifiers split into chunks
+        (<code>processUserInput</code> → <code>process</code> + <code>User</code> + <code>Input</code>);
+        punctuation and operators usually count too.
+      </p>
+      <p>
+        Code is more token-dense than prose, so the same tok/s can feel very
+        different depending on what's streaming. The benchmark number is honest;
+        the perceptual effect varies a lot by content type — which is the gap this
+        tool exists to expose.
+      </p>
+      <p class="aside">
+        English prose averages ~1.3 tokens per word, so 30 tok/s ≈ 23 words/s.
+      </p>
+    </article>
   </div>
 
 <script>
@@ -401,35 +457,43 @@ const MAX_NODES   = 5000;
 const TRIM_TO     = 3500;
 const MAX_PER_FRAME = 300;
 
-const TEXT = (`Intelligence
-
-Intelligence refers to certain mental powers. There is no general agreement on which mental powers are intelligent or part of intelligence. The idea comes from a Latin word: "intelligo" meaning to "choose between different options". A part of intelligence allows people to solve problems. These problems may be easy to solve. They may also be difficult to solve, and involve abstract thought. For some, intelligence is a property, or characteristic of the mind. For others, it is simply the working of the brain, especially the cerebral cortex.
-
-If an answer is found to a problem, it can be remembered. That way, the problem is solved more quickly when it comes up again. This is what is called learning.
-
-There is disagreement about which has more influence on intelligence, genetics or environment. Also, intelligent behaviour is possibly learned when an organism (a living thing) reacts enough to a stimulus.
-
-Scientists believe that intelligence can be measured or tested. A type of intelligence test would be solving many problems in a very short time. Most of the problems have to do with seeing things, or telling what a rotated shape would look like. Some are also related to mathematics: for example to tell what number would come next in a row. Other tests have to do with words or the understanding of language. After giving such a test to a person, a number would be calculated to give an approximation of the Intelligence Quotient (IQ).
-
-Computer engineers try to build machines that act as if they were intelligent. This is related to computer science and is called Artificial intelligence (man-made "intelligence"). Artificial intelligence uses logic, and often combines it with machine learning. This means that similar to living organisms, the machine has to be trained to solve a problem. After training, it will solve the problem faster.
-
-Intelligence is not limited to humans. Many animals also show signs of intelligence: animals also need to solve problems, and remembering how a problem is solved is useful to them. Many animals use tools to solve problems. These animals include the Great Apes, dogs, dolphins, elephants, rats and mice, and some birds. All these animals are vertebrates, but tool use isn't limited to these: Even cephalopods and arthropods show signs of intelligence. To be able to compare the behaviours of different species, scientists need to adapt the notion of intelligence.
-
-It has been argued that plants should also be classified as intelligent: they are able to sense and model external and internal environments and adjust their morphology, physiology and phenotype accordingly to ensure self-preservation and reproduction. A counter argument is that intelligence is commonly understood to involve the creation and use of persistent memories.
-
-Opposed to this are computations that only occur once, and that do not involve learning. If this is accepted as part of the definition, then it includes the artificial intelligence of robots capable of "machine learning", but excludes those purely autonomic sense-reaction responses that can be observed in many plants. Plants are not limited to automated sensory-motor responses, however, they are capable of discriminating positive and negative experiences and of 'learning' (registering memories) from their past experiences. They are also capable of communication, accurately computing their circumstances, using sophisticated cost\u2013benefit analysis and taking tightly controlled actions to mitigate and control the diverse environmental stressors.`
+const TEXT1 = (`loris ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum`
 ).split(" ");
 
-function* proseTokens() {
+const TEXT2 = (`dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur`
+).split(" ");
+
+const TEXT3 = (`sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat`
+).split(" ");
+
+const TEXT4 = (`excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip`
+).split(" ");
+
+const TEXT5 = (`ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit`
+).split(" ");
+
+const TEXT6 = (`anim id est laborum sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat`
+).split(" ");
+
+const TEXT7 = (`nullam pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea`
+).split(" ");
+
+const TEXT8 = (`commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed do eiusmod tempor incididunt ut labore et dolore magna`
+).split(" ");
+
+const TEXT9 = (`aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt`
+).split(" ");
+
+function* proseTokens(textArray) {
   let i = 0;
   while (true) {
-    const word = TEXT[i % TEXT.length];
+    const word = textArray[i % textArray.length];
     i++;
     yield word + " ";
   }
 }
 
-const GENERATORS = { page1: proseTokens, page2: proseTokens, page3: proseTokens, page4: proseTokens };
+const GENERATORS = { page1: () => proseTokens(TEXT1), page2: () => proseTokens(TEXT2), page3: () => proseTokens(TEXT3), page4: () => proseTokens(TEXT4), page5: () => proseTokens(TEXT5), page6: () => proseTokens(TEXT6), page7: () => proseTokens(TEXT7), page8: () => proseTokens(TEXT8), page9: () => proseTokens(TEXT9) };
 
 // ---- state + UI ----
 
@@ -600,6 +664,16 @@ document.addEventListener("keydown", e => {
     setMode("page3");
   } else if (k === "4") {
     setMode("page4");
+  } else if (k === "5") {
+    setMode("page5");
+  } else if (k === "6") {
+    setMode("page6");
+  } else if (k === "7") {
+    setMode("page7");
+  } else if (k === "8") {
+    setMode("page8");
+  } else if (k === "9") {
+    setMode("page9");
   } else if (k === "n" || k === "N") {
     tokenCountVisible = !tokenCountVisible;
     tokenCountEl.classList.toggle("hidden", !tokenCountVisible);
