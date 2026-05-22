@@ -708,7 +708,7 @@ function initApp() {
   const urlMode  = urlParams.get("mode");
   const urlRate  = parseFloat(urlParams.get("rate"));
   const initialMode = (urlMode && GENERATORS[urlMode]) ? urlMode : "page1";
-  const initialRate = !isNaN(urlRate) ? urlRate : 83;
+  const initialRate = !isNaN(urlRate) ? urlRate : 22;
 
   setRate(initialRate);
   setMode(initialMode);
