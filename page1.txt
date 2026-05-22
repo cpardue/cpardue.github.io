@@ -1,1 +1,40 @@
-loris ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum
+            .-/+oossssoo+/-.               Chris Pardue 
+        `:+ssssssssssssssssss+:`           -----------  
+      -+ssssssssssssssssssyyssss+-         Profession: Cybersecurity  
+    .ossssssssssssssssssdMMMNysssso.       Role: Product SME  
+   /ssssssssssshdmmNNmmyNMMMMhssssss/      Linkedin: linkedin.com/in/chris-pardue/  
+  +ssssssssshmydMMMMMMMNddddyssssssss+     Former Life: Combat Veteran  
+ /sssssssshNMMMyhhyyyyhmNMMMNhssssssss/    Hobbies: YouTuber, Shirt Seller, Tech Hobbyist  
+.ssssssssdMMMNhsssssssssshNMMMdssssssss.   Terminal: Yes, please
++sssshhhyNMMNyssssssssssssyNMMMysssssss+   Education: College Drop-out  
+ossyNMMMNyMMhsssssssssssssshmmmhssssssso   Cert: ACTIVE - TheSecOpsGroup C-AI/MLPen  
+ossyNMMMNyMMhsssssssssssssshmmmhssssssso   Cert: ACTIVE - Ec-Council CEH Master  
++sssshhhyNMMNyssssssssssssyNMMMysssssss+   Cert: EXPIRED - CompTIA Network+  
+.ssssssssdMMMNhsssssssssshNMMMdssssssss.   Cert: EXPIRED - CompTIA Security+  
+ /sssssssshNMMMyhhyyyyhdNMMMNhssssssss/    Language: English  
+  +sssssssssdmydMMMMMMMMddddyssssssss+  
+   /ssssssssssshdmNNNNmyNMMMMhssssss/  
+    .ossssssssssssssssssdMMMNysssso.  
+      -+sssssssssssssssssyyyssss+-  
+        `:+ssssssssssssssssss+:`  
+            .-/+oossssoo+/-.  
+  
+chris@chris-pardue.com:~$  
+.
+.
+.
+"ChatGPT, what does 404 mean???"
+
+What happened to all my old blog posts?  
+Well...  
+
+Man made LLM.  
+LLM made Local Github MCP.  
+LLM made local Github MCP delete all repos.  
+LLM made man do little cry cry.  
+
+So here we are.  
+I am now utilizing my home AI server to generate AI SLOP.  
+
+With LLMs, no one needs my old tech blog content, anyway.  
+Hack the hackthebox machines on your own!  
