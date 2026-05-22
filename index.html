@@ -263,24 +263,6 @@
   .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
   .icon-btn:active { transform: translateY(1px); }
 
-  .preset {
-    padding: 6px 12px;
-    font-size: 12px;
-    color: var(--dim);
-    min-width: 52px;
-    justify-content: center;
-  }
-  .preset .num { color: var(--fg); font-weight: 600; }
-  .preset.active {
-    background: var(--bg3);
-    color: var(--fg);
-    border-color: var(--border2);
-  }
-  .preset.match {
-    border-color: var(--accent);
-    box-shadow: 0 0 10px var(--accent-glow);
-  }
-
   .output {
     background: var(--bg2);
     border: 1px solid var(--border);
@@ -478,10 +460,10 @@
     <p class="subtitle">How fast is <span class="hl">10 tokens per second</span> <em>really</em>?</p>
 
     <div class="row" id="modes" role="tablist" aria-label="Mode">
-      <button class="pill" data-mode="page0"><kbd>c</kbd>code</button>
-      <button class="pill" data-mode="page1"><kbd>t</kbd>text</button>
-      <button class="pill" data-mode="page2"><kbd>h</kbd>think</button>
-      <button class="pill" data-mode="page3"><kbd>a</kbd>agent</button>
+      <button class="pill" data-mode="page1"><kbd>1</kbd>Page1</button>
+      <button class="pill" data-mode="page2"><kbd>2</kbd>Page2</button>
+      <button class="pill" data-mode="page3"><kbd>3</kbd>Page3</button>
+      <button class="pill" data-mode="page4"><kbd>4</kbd>Page4</button>
     </div>
 
     <div class="rate-bar">
@@ -494,18 +476,6 @@
         <button class="icon-btn" id="rateDown" title="slower (−)" aria-label="slower">−</button>
         <button class="icon-btn" id="rateUp" title="faster (+)" aria-label="faster">+</button>
       </div>
-    </div>
-
-    <div class="row" id="presets">
-      <button class="pill preset" data-rate="5"><kbd>1</kbd><span class="num">5</span></button>
-      <button class="pill preset" data-rate="10"><kbd>2</kbd><span class="num">10</span></button>
-      <button class="pill preset" data-rate="20"><kbd>3</kbd><span class="num">20</span></button>
-      <button class="pill preset" data-rate="30"><kbd>4</kbd><span class="num">30</span></button>
-      <button class="pill preset" data-rate="60"><kbd>5</kbd><span class="num">60</span></button>
-      <button class="pill preset" data-rate="100"><kbd>6</kbd><span class="num">100</span></button>
-      <button class="pill preset" data-rate="200"><kbd>7</kbd><span class="num">200</span></button>
-      <button class="pill preset" data-rate="400"><kbd>8</kbd><span class="num">400</span></button>
-      <button class="pill preset" data-rate="800"><kbd>9</kbd><span class="num">800</span></button>
     </div>
 
     <div class="row think-controls" id="thinkControls" hidden>
@@ -537,7 +507,6 @@
       <div>
         <kbd>space</kbd> pause &nbsp;·&nbsp;
         <kbd>+</kbd> / <kbd>−</kbd> adjust &nbsp;·&nbsp;
-        <kbd>1</kbd>–<kbd>9</kbd> presets &nbsp;·&nbsp;
         <kbd>c</kbd> / <kbd>t</kbd> / <kbd>h</kbd> / <kbd>a</kbd> mode &nbsp;·&nbsp; <kbd><</kbd> / <kbd>></kbd> think length &nbsp;·&nbsp; <kbd>u</kbd> custom &nbsp;·&nbsp;
         <kbd>n</kbd> counter
       </div>
@@ -557,7 +526,6 @@ const RATE_STEP  = 1.25;
 const MAX_NODES   = 5000;
 const TRIM_TO     = 3500;
 const MAX_PER_FRAME = 300;
-const PRESET_RATES = [5, 10, 20, 30, 60, 100, 200, 400, 800];
 
 const TEXT = (`Intelligence
 
@@ -899,7 +867,7 @@ function* customCodeTokens() {
   }
 }
 
-const GENERATORS = { page0: codeTokens, page1: proseTokens, page2: thinkTokens, page3: agentTokens };
+const GENERATORS = { page1: proseTokens, page2: proseTokens, page3: proseTokens, page4: proseTokens };
 
 // ---- state + UI ----
 
@@ -948,9 +916,6 @@ function setRate(r, fromSlider = false) {
   void rateNum.offsetWidth;
   rateNum.classList.add("bump");
   if (!fromSlider) rateSlider.value = rateToSlider(rate);
-  document.querySelectorAll(".preset").forEach(p => {
-    p.classList.toggle("match", Math.abs(parseFloat(p.dataset.rate) - rate) < 0.01);
-  });
   syncURL();
 }
 
@@ -1069,10 +1034,6 @@ document.querySelectorAll("[data-mode]").forEach(b => {
   b.addEventListener("click", () => { setMode(b.dataset.mode); b.blur(); });
 });
 
-document.querySelectorAll(".preset").forEach(b => {
-  b.addEventListener("click", () => { setRate(parseFloat(b.dataset.rate)); b.blur(); });
-});
-
 document.getElementById("rateUp").addEventListener("click",   e => { setRate(rate * RATE_STEP); e.currentTarget.blur(); });
 document.getElementById("rateDown").addEventListener("click", e => { setRate(rate / RATE_STEP); e.currentTarget.blur(); });
 
@@ -1093,16 +1054,14 @@ document.addEventListener("keydown", e => {
   } else if (k === "-" || k === "_") {
     e.preventDefault();
     setRate(rate / RATE_STEP);
-  } else if (/^[1-9]$/.test(k)) {
-    setRate(PRESET_RATES[parseInt(k, 10) - 1]);
-  } else if (k === "c" || k === "C") {
-    setMode("page0");
-  } else if (k === "t" || k === "T") {
+  } else if (k === "1") {
     setMode("page1");
-  } else if (k === "h" || k === "H") {
+  } else if (k === "2") {
     setMode("page2");
-  } else if (k === "a" || k === "A") {
+  } else if (k === "3") {
     setMode("page3");
+  } else if (k === "4") {
+    setMode("page4");
   } else if (k === "<" || k === ",") {
     e.preventDefault();
     setThinkLength(thinkLength - 1);
@@ -1190,7 +1149,7 @@ const urlMode  = urlParams.get("mode");
 const urlRate  = parseFloat(urlParams.get("rate"));
 const urlThink = parseInt(urlParams.get("think"), 10);
 if (!isNaN(urlThink) && urlThink >= 1 && urlThink <= 20) thinkLength = urlThink;
-const initialMode = (urlMode && GENERATORS[urlMode]) ? urlMode : "page0";
+const initialMode = (urlMode && GENERATORS[urlMode]) ? urlMode : "page1";
 const initialRate = !isNaN(urlRate) ? urlRate : 30;
 
 setRate(initialRate);
