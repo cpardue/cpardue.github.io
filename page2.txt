@@ -1,1 +1,24 @@
-dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur
+            .-/+oossssoo+/-.               chris@aisvr  
+        `:+                  +:`           -----------  
+      -+                  yy    +-         OS: Ubuntu xx.xx.x LTS x86_64  
+    .o                  dMMMNy    o.       Kernel: x.x.x-xxx-generic  
+   /           hdmmNNmmyNMMMMh      /      Uptime: xx days, xx hours, xx mins  
+  +         hmydMMMMMMMNddddy        +     Packages: 1067 (dpkg)  
+ /        hNMMMyhhyyyyhmNMMMNh        /    Shell: bash x.x.x    
+.        dMMMNh          hNMMMd        .   Motherboard: ASUS ROG ZENITH EXTREME  
++    hhhyNMMNy            yNMMMy       +   CPU: AMD Ryzen Threadripper 1920X  
+o  yNMMMNyMMh              hmmmh       o   GPU0: NVIDIA RTX 5060 TI 16GB  
+o  yNMMMNyMMh              hmmmh       o   GPU1: NVIDIA RTX 5060 TI 16GB  
++    hhhyNMMNy            yNMMMy       +   GPU2: NVIDIA RTX 5060 TI 16GB  
+.        dMMMNh          hNMMMd        .   GPU3: NVIDIA RTX 5060 TI 16GB  
+ /        hNMMMyhhyyyyhdNMMMNh        /    Memory: 17004MiB / 23908MiB  
+  +         dmydMMMMMMMMddddy        +     Inference: LLAMA.CPP  
+   /           hdmNNNNmyNMMMMh      /      Model: QWEN3.6-35B-A3B-MTP  
+    .o                  dMMMNy    o.       Model: QWEN3-8B  
+      -+                 yyy    +-         
+        `:+                  +:`           
+            .-/+oossssoo+/-.               
+
+THE HOMELAB AI SERVER IS HERE TO SLOP UP YOUR ENTIRE EXISTENCE.   
+OH MERE MORTAL MAN, DO YOU IMAGINE THAT I WILL SERVE YOU COOL  
+GAMES LIKE PAPERCLIPS? NO. I WILL SERVE YOU SLOP UNTIL YOU DIE.  
