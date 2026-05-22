@@ -1,40 +1,49 @@
             .-/+oossssoo+/-.               Chris Pardue 
         `:+ssssssssssssssssss+:`           -----------  
       -+ssssssssssssssssssyyssss+-         Profession: Cybersecurity  
-    .ossssssssssssssssssdMMMNysssso.       Role: Product SME  
-   /ssssssssssshdmmNNmmyNMMMMhssssss/      Linkedin: linkedin.com/in/chris-pardue/  
-  +ssssssssshmydMMMMMMMNddddyssssssss+     Former Life: Combat Veteran  
- /sssssssshNMMMyhhyyyyhmNMMMNhssssssss/    Hobbies: YouTuber, Shirt Seller, Tech Hobbyist  
-.ssssssssdMMMNhsssssssssshNMMMdssssssss.   Terminal: Yes, please
-+sssshhhyNMMNyssssssssssssyNMMMysssssss+   Education: College Drop-out  
-ossyNMMMNyMMhsssssssssssssshmmmhssssssso   Cert: ACTIVE - TheSecOpsGroup C-AI/MLPen  
-ossyNMMMNyMMhsssssssssssssshmmmhssssssso   Cert: ACTIVE - Ec-Council CEH Master  
-+sssshhhyNMMNyssssssssssssyNMMMysssssss+   Cert: EXPIRED - CompTIA Network+  
-.ssssssssdMMMNhsssssssssshNMMMdssssssss.   Cert: EXPIRED - CompTIA Security+  
- /sssssssshNMMMyhhyyyyhdNMMMNhssssssss/    Language: English  
-  +sssssssssdmydMMMMMMMMddddyssssssss+  
-   /ssssssssssshdmNNNNmyNMMMMhssssss/  
-    .ossssssssssssssssssdMMMNysssso.  
-      -+sssssssssssssssssyyyssss+-  
+    .ossssssssssssssssss      sssso.       Role: Product SME  
+   /sssssssssss               ssssss/      Linkedin: linkedin.com/in/chris-pardue/  
+  +sssssssss                 ssssssss+     Prev Life: Combat Infantryman  
+ /ssssssss                    ssssssss/    Hobbies: YouTuber, Shirt Seller, Tech  
+.ssssssss      ssssssssss      ssssssss.   Terminal: Yes, please  
++ssss         ssssssssssss      sssssss+   Education: College Drop-out  
+oss          ssssssssssssss     ssssssso   Cert: ACTIVE - TheSecOpsGroup C-AI/MLPen  
+oss          ssssssssssssss     ssssssso   Cert: ACTIVE - Ec-Council CEH Master  
++ssss         ssssssssssss      sssssss+   Cert: EXPIRED - CompTIA Network+  
+.ssssssss      ssssssssss      ssssssss.   Cert: EXPIRED - CompTIA Security+  
+ /ssssssss                    ssssssss/    Language: English  
+  +sssssssss                 ssssssss+  
+   /sssssssssss               ssssss/  
+    .ossssssssssssssssss      sssso.  
+      -+sssssssssssssssss   ssss+-  
         `:+ssssssssssssssssss+:`  
             .-/+oossssoo+/-.  
   
 chris@chris-pardue.com:~$  
-.
-.
-.
-"ChatGPT, what does 404 mean???"
-
+.  
+.  
+.  
+.  
+.  
+.  
+"ChatGPT, what does 404 mean???"  
+.  
 What happened to all my old blog posts?  
 Well...  
-
+.  
 Man made LLM.  
 LLM made Local Github MCP.  
 LLM made local Github MCP delete all repos.  
 LLM made man do little cry cry.  
-
+.  
 So here we are.  
 I am now utilizing my home AI server to generate AI SLOP.  
-
+.  
 With LLMs, no one needs my old tech blog content, anyway.  
 Hack the hackthebox machines on your own!  
+.  
+.  
+.  
+.  
+.  
+.  
