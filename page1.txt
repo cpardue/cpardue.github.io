@@ -1,20 +1,20 @@
-            .-/+oossssoo+/-.               Chris Pardue 
+            .-/+oossssoo+/-.               Chris Pardue  
         `:+ssssssssssssssssss+:`           -----------  
       -+ssssssssssssssssssyyssss+-         Profession: Cybersecurity  
     .ossssssssssssssssss      sssso.       Role: Product SME  
-   /sssssssssss               ssssss/      Linkedin: linkedin.com/in/chris-pardue/  
-  +sssssssss                 ssssssss+     Prev Life: Combat Infantryman  
- /ssssssss                    ssssssss/    Hobbies: YouTuber, Shirt Seller, Tech  
-.ssssssss      ssssssssss      ssssssss.   Terminal: Yes, please  
+   /sssssssssss               ssssss/      Prev Life: Combat Infantryman  
+  +sssssssss                 ssssssss+     Hobbies: YouTuber, Shirt Seller, Tech  
+ /ssssssss                    ssssssss/    Country: United States  
+.ssssssss      ssssssssss      ssssssss.   -----------  
 +ssss         ssssssssssss      sssssss+   Education: College Drop-out  
 oss          ssssssssssssss     ssssssso   Cert: ACTIVE - TheSecOpsGroup C-AI/MLPen  
 oss          ssssssssssssss     ssssssso   Cert: ACTIVE - Ec-Council CEH Master  
 +ssss         ssssssssssss      sssssss+   Cert: EXPIRED - CompTIA Network+  
 .ssssssss      ssssssssss      ssssssss.   Cert: EXPIRED - CompTIA Security+  
- /ssssssss                    ssssssss/    Language: English  
-  +sssssssss                 ssssssss+  
-   /sssssssssss               ssssss/  
-    .ossssssssssssssssss      sssso.  
+ /ssssssss                    ssssssss/    -----------  
+  +sssssssss                 ssssssss+     Linkedin: linkedin.com/in/chris-pardue/  
+   /sssssssssss               ssssss/      YouTube: youtube.com/@marineplaysairsoft/  
+    .ossssssssssssssssss      sssso.       Etsy: https://www.etsy.com/shop/tinynods/  
       -+sssssssssssssssss   ssss+-  
         `:+ssssssssssssssssss+:`  
             .-/+oossssoo+/-.  
