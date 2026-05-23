@@ -33,13 +33,16 @@ Well...
 .  
 Man made LLM.  
 LLM made Local Github MCP.  
-LLM made local Github MCP delete all repos.  
+Local Github MCP delete all repos.  
+Repos had old tech blog in them.  
 LLM made man do little cry cry.  
 .  
 So here we are.  
 I am now utilizing my home AI server to generate AI SLOP.  
+Homelab LLM Server ROCKS. 
+See details on the AiServer page!
 .  
-With LLMs, no one needs my old tech blog content, anyway.  
+With LLMs, no one needs my old tech blog content.  
 Hack the hackthebox machines on your own!  
 .  
 .  
