@@ -41,7 +41,6 @@ llama.cpp   vllm-env   launch_servers.sh   explanation.txt
 .  
 .  
 chris@chris-pardue.com:~$  cat explanation.txt  
-  
 What happened to all my old blog posts?  
 Well...  
 .  
