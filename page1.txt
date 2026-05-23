@@ -27,7 +27,7 @@ oss          ssssssssssssss     ssssssso   Cert: ACTIVE - Ec-Council CEH Master
         `:+ssssssssssssssssss+:`  
             .-/+oossssoo+/-.  
   
-chris@chris-pardue.com:~$  
+chris@chris-pardue.com:~$  cat ./old_blog/explanation.txt  
 .  
 .  
 .  
