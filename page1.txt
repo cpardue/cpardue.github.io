@@ -4,7 +4,7 @@
 .  
 .  
 .  
-chris@chris-pardue.com:~$ whoami  
+chris@chris-pardue.com:~$ neofetch  
   
             .-/+oossssoo+/-.               Name: Chris Pardue  
         `:+ssssssssssssssssss+:`           -----------  
@@ -26,15 +26,21 @@ oss          ssssssssssssss     ssssssso   Cert: ACTIVE - Ec-Council CEH Master
       -+sssssssssssssssss   ssss+-  
         `:+ssssssssssssssssss+:`  
             .-/+oossssoo+/-.  
-  
-chris@chris-pardue.com:~$  cat ./old_blog/explanation.txt  
 .  
 .  
 .  
 .  
 .  
 .  
-"ChatGPT, what does 404 mean???"  
+chris@chris-pardue.com:~$  ls  
+llama.cpp   vllm-env   launch_servers.sh   explanation.txt  
+.  
+.  
+.  
+.  
+.  
+.  
+chris@chris-pardue.com:~$  cat explanation.txt  
 .  
 .  
 .  
