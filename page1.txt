@@ -1,5 +1,13 @@
-            .-/+oossssoo+/-.               chris@chris-pardue.com:~$ whoami  
-        `:+ssssssssssssssssss+:`           Name: Chris Pardue  
+.  
+.  
+.  
+.  
+.  
+.  
+chris@chris-pardue.com:~$ whoami  
+  
+            .-/+oossssoo+/-.               Name: Chris Pardue  
+        `:+ssssssssssssssssss+:`           -----------  
       -+ssssssssssssssssssyyssss+-         Profession: Cybersecurity  
     .ossssssssssssssssss      sssso.       Role: Product SME  
    /sssssssssss               ssssss/      Prev Life: Combat Infantryman  
@@ -27,6 +35,11 @@ chris@chris-pardue.com:~$
 .  
 .  
 "ChatGPT, what does 404 mean???"  
+.  
+.  
+.  
+.  
+.  
 .  
 What happened to all my old blog posts?  
 Well...  
