@@ -1,5 +1,5 @@
-            .-/+oossssoo+/-.               Chris Pardue  
-        `:+ssssssssssssssssss+:`           -----------  
+            .-/+oossssoo+/-.               chris@chris-pardue.com:~$ whoami  
+        `:+ssssssssssssssssss+:`           Name: Chris Pardue  
       -+ssssssssssssssssssyyssss+-         Profession: Cybersecurity  
     .ossssssssssssssssss      sssso.       Role: Product SME  
    /sssssssssss               ssssss/      Prev Life: Combat Infantryman  
