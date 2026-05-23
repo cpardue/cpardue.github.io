@@ -15,7 +15,7 @@ o  yNMMMNyMMh              hmmmh       o   GPU1: NVIDIA RTX 5060 TI 16GB
   +         dmydMMMMMMMMddddy        +     Inference: LLAMA.CPP  
    /           hdmNNNNmyNMMMMh      /      Model: QWEN3.6-35B-A3B-MTP  
     .o                  dMMMNy    o.       Model: QWEN3-8B  
-      -+                 yyy    +-         
+      -+                 yyy    +-         Tk/s: ~87  
         `:+                  +:`           
             .-/+oossssoo+/-.               
 
