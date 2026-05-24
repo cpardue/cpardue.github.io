@@ -1,9 +1,3 @@
-.  
-.  
-.  
-.  
-.  
-.  
 chris@chris-pardue.com:~$ neofetch  
   
             .-/+oossssoo+/-.               Name: Chris Pardue  
