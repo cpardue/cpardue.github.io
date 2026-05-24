@@ -46,7 +46,7 @@ Intended to use 48GB DDR4 RAM that I already own from other homelab servers.
 .  
 .  
 .  
-## Problem 1...  
+## Chapter 1...  
 Either most of my RAM sticks are bad, or the used motherboard has burned out RAM slots.  
 So when trying to get the motherboard to post, I kept getting RAM errors.  
 I ended up swapping each individual RAM stick until I had a working post.  
@@ -56,7 +56,7 @@ That's okay, I do not intend to perform any CPU offloading.
 .  
 .  
 .  
-## Problem 2...  
+## Chapter 2...  
 CPU only recognized 2 of 4 GPUs.  
 This motherboard has a 24pin, and two additional 8pins to drive power to the PCIE slots.  
 So, mobo = 3 psu connections.  
@@ -68,31 +68,33 @@ However, AMD only RMAs processors within 3yrs age and this is older than 3yrs.
 I fed info into Claude.  
 Eventually Claude informed me that "The Threadripper 1920x only has 44 PCIE lanes. You need a 1950x."  
 Great, so I need to buy another CPU.  
+.  
+.  
+.  
+## Chapter 3...  
 Later that night...  
 I fed same info into Claude again and specifically stated "How many pcie lanes does the 1920x have? Provide documentation as evidence."  
-This time, Claude informs me that it has 64 pcie lanes, and that there is a 4th psu connection.  
-There is apparently a molex connector at the bottom edge of the mobo.  
+This time, Claude informs me that it has 64 pcie lanes, and that there is a 4th psu connection to drive GPU slots 1 and 3.  
+CLAUDE LIED TO ME.  
+"How can she slap???"  
+...Wait there's a fourth power connection on the motherboard?  
+I scampered over to the server to check, and yes.  
+There is a molex connector at the bottom edge of the mobo.  
+SO MOBO = 4 PSU CONNECTIONS!  
 I found it, hooked it up, revisited BIOS, all four GPUs posting.  
 I then informed my wife that Claude lied to me.  
 She did not care, but I sure did.  
 .  
 .  
 .  
-.  
-.  
-## Inference Setup:  
+## Chapter 4...  
+Inference Setup.
 I first began setting up llama.cpp as a quick POC, with some quantized qwen models.  
 I fed them into vscode with Continue.dev.  
-Success.  
-.  
-.  
-.  
+Success!  
 I played with this for a week.  
 Then decided to move on to vLLM.  
 What a horrible experience.  
-.  
-.  
-.  
 I first compiled directly onto the server, and hit error after error.  
 I then wiped all of that and tried docker.  
 Docker vLLM worked.  
@@ -101,9 +103,13 @@ Expecially if I intend to run concurrent requests.
 .  
 .  
 .  
+## Chapter 5...  
+A new beginning.  
 So...  
 I moved back to llama.cpp with one UNSLOTH QWEN 35B MTP Q4_K_M, and four concurrent UNSLOTH QWEN 3 8B.  
-I have not yet tested all five models at max context capacity.  
+I have since moved from vscode extension Continue.dev to vscode extension Cline.  
+Works much better with tool calling.  
+I have not yet tested all five endpoints (Qwen3.6 x1, Qwen3 x4) at max context capacity.  
 I am afraid to.  
 If I hit an OOM then I will simply edit context limits.  
 Next up is setting up HERMES on a separate server, and trying to automate social media outreach to drive CRISIS ACTOR shirt sales.  
