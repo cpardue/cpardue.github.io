@@ -1,23 +1,17 @@
-            .-/+oossssoo+/-.               chris@aisvr  
-        `:+                  +:`           -----------  
-      -+                  yy    +-         OS: UBUNTU LTS x86_64  
-    .o                  dMMMNy    o.       Kernel: GENERIC  
-   /           hdmmNNmmyNMMMMh      /      Uptime: xx days, xx hours, xx mins  
-  +         hmydMMMMMMMNddddy        +     Packages: 1067 (dpkg)  
- /        hNMMMyhhyyyyhmNMMMNh        /    Shell: BASH x.x.x    
-.        dMMMNh          hNMMMd        .   Motherboard: ASUS ROG ZENITH EXTREME  
-+    hhhyNMMNy            yNMMMy       +   CPU: AMD RYZEN THREADRIPPER 1920X  
-o  yNMMMNyMMh              hmmmh       o   GPU0: NVIDIA RTX 5060 TI 16GB  
-o  yNMMMNyMMh              hmmmh       o   GPU1: NVIDIA RTX 5060 TI 16GB  
-+    hhhyNMMNy            yNMMMy       +   GPU2: NVIDIA RTX 5060 TI 16GB  
-.        dMMMNh          hNMMMd        .   GPU3: NVIDIA RTX 5060 TI 16GB  
- /        hNMMMyhhyyyyhdNMMMNh        /    Memory: 17004MiB / 23908MiB  
-  +         dmydMMMMMMMMddddy        +     Inference: LLAMA.CPP  
-   /           hdmNNNNmyNMMMMh      /      Model: QWEN3.6-35B-A3B-MTP  
-    .o                  dMMMNy    o.       Model: QWEN3-8B  
-      -+                 yyy    +-         Tk/s: ~87  
-        `:+                  +:`           
-            .-/+oossssoo+/-.               
+chris@aisvr  
+-----------  
+OS: UBUNTU LTS x86_64  
+Motherboard: ASUS ROG ZENITH EXTREME  
+CPU: AMD RYZEN THREADRIPPER 1920X  
+GPU0: NVIDIA RTX 5060 TI 16GB  
+GPU1: NVIDIA RTX 5060 TI 16GB  
+GPU2: NVIDIA RTX 5060 TI 16GB  
+GPU3: NVIDIA RTX 5060 TI 16GB  
+Memory: 17004MiB / 23908MiB  
+Inference: LLAMA.CPP  
+Model: QWEN3.6-35B-A3B-MTP  
+Model: QWEN3-8B  
+Tk/s: ~87  
 .  
 .  
 .  
