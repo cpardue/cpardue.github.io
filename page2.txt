@@ -18,11 +18,15 @@ o  yNMMMNyMMh              hmmmh       o   GPU1: NVIDIA RTX 5060 TI 16GB
       -+                 yyy    +-         Tk/s: ~87  
         `:+                  +:`           
             .-/+oossssoo+/-.               
-
+.  
+.  
+.  
 THE HOMELAB AI SERVER BUILD:  
 - 64GB VRAM, $2,700.  
 - WASTE OF MONEY? Probably.  
-
+.  
+.  
+.  
 Server Parts List:  
 - Case, (New) Open Air Stackable PC Case  
 - PSUs (x2), Roswell 1000W, Evga SFX 550W  
@@ -31,10 +35,17 @@ Server Parts List:
 - Cooler, (New) Noctua NH-U12S  
 - RAM, (Spare) Corsair 16GB DDR4, Corsair 8GB DDR4  
 - GPUs (x4), RTX 5060 Ti 16GB  
-
+.  
+.  
+.  
+.  
+.  
 # Build Details:  
 Purchased an older motherboard to completely avoid high DDR5 RAM prices.  
 Intended to use 48GB DDR4 RAM that I already own from other homelab servers.  
+.  
+.  
+.  
 ## Problem 1...  
 Either most of my RAM sticks are bad, or the used motherboard has burned out RAM slots.  
 So when trying to get the motherboard to post, I kept getting RAM errors.  
@@ -42,6 +53,9 @@ I ended up swapping each individual RAM stick until I had a working post.
 Most of my RAM sticks were not being recognized.  
 So instead of 48GB RAM, I am down to 24GB RAM.  
 That's okay, I do not intend to perform any CPU offloading.  
+.  
+.  
+.  
 ## Problem 2...  
 CPU only recognized 2 of 4 GPUs.  
 This motherboard has a 24pin, and two additional 8pins to drive power to the PCIE slots.  
@@ -61,21 +75,45 @@ There is apparently a molex connector at the bottom edge of the mobo.
 I found it, hooked it up, revisited BIOS, all four GPUs posting.  
 I then informed my wife that Claude lied to me.  
 She did not care, but I sure did.  
+.  
+.  
+.  
+.  
+.  
 ## Inference Setup:  
 I first began setting up llama.cpp as a quick POC, with some quantized qwen models.  
 I fed them into vscode with Continue.dev.  
 Success.  
+.  
+.  
+.  
 I played with this for a week.  
 Then decided to move on to vLLM.  
 What a horrible experience.  
+.  
+.  
+.  
 I first compiled directly onto the server, and hit error after error.  
 I then wiped all of that and tried docker.  
 Docker vLLM worked.  
 HOWEVER, I quickly realized that 64GB VRAM is basically nothing, without quantization.  
 Expecially if I intend to run concurrent requests.  
+.  
+.  
+.  
 So...  
 I moved back to llama.cpp with one UNSLOTH QWEN 35B MTP Q4_K_M, and four concurrent UNSLOTH QWEN 3 8B.  
 I have not yet tested all five models at max context capacity.  
 I am afraid to.  
 If I hit an OOM then I will simply edit context limits.  
 Next up is setting up HERMES on a separate server, and trying to automate social media outreach to drive CRISIS ACTOR shirt sales.  
+.  
+.  
+.  
+.  
+.  
+.  
+.  
+.  
+.  
+.  
