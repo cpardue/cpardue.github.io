@@ -1,23 +1,17 @@
-chris@aisvr  
------------  
-OS: UBUNTU LTS x86_64  
-Motherboard: ASUS ROG ZENITH EXTREME  
-CPU: AMD RYZEN THREADRIPPER 1920X  
-GPU0: NVIDIA RTX 5060 TI 16GB  
-GPU1: NVIDIA RTX 5060 TI 16GB  
-GPU2: NVIDIA RTX 5060 TI 16GB  
-GPU3: NVIDIA RTX 5060 TI 16GB  
-Memory: 17004MiB / 23908MiB  
-Inference: LLAMA.CPP  
-Model: QWEN3.6-35B-A3B-MTP  
-Model: QWEN3-8B  
-Tk/s: ~87  
+Using username "chris".  
+chris@aisvr's password:  
+  
+
+
+
+chris@aisvr:~$ cat ./_posts/server_build.txt 
 .  
 .  
 .  
 THE HOMELAB AI SERVER BUILD:  
 - 64GB VRAM, $2,700.  
 - WASTE OF MONEY? Probably.  
+- Avg 87 Tokens Per Second though...  
 .  
 .  
 .  
