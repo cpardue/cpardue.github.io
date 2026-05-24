@@ -1,12 +1,12 @@
             .-/+oossssoo+/-.               chris@aisvr  
         `:+                  +:`           -----------  
-      -+                  yy    +-         OS: Ubuntu xx.xx.x LTS x86_64  
-    .o                  dMMMNy    o.       Kernel: x.x.x-xxx-generic  
+      -+                  yy    +-         OS: UBUNTU LTS x86_64  
+    .o                  dMMMNy    o.       Kernel: GENERIC  
    /           hdmmNNmmyNMMMMh      /      Uptime: xx days, xx hours, xx mins  
   +         hmydMMMMMMMNddddy        +     Packages: 1067 (dpkg)  
- /        hNMMMyhhyyyyhmNMMMNh        /    Shell: bash x.x.x    
+ /        hNMMMyhhyyyyhmNMMMNh        /    Shell: BASH x.x.x    
 .        dMMMNh          hNMMMd        .   Motherboard: ASUS ROG ZENITH EXTREME  
-+    hhhyNMMNy            yNMMMy       +   CPU: AMD Ryzen Threadripper 1920X  
++    hhhyNMMNy            yNMMMy       +   CPU: AMD RYZEN THREADRIPPER 1920X  
 o  yNMMMNyMMh              hmmmh       o   GPU0: NVIDIA RTX 5060 TI 16GB  
 o  yNMMMNyMMh              hmmmh       o   GPU1: NVIDIA RTX 5060 TI 16GB  
 +    hhhyNMMNy            yNMMMy       +   GPU2: NVIDIA RTX 5060 TI 16GB  
@@ -19,8 +19,64 @@ o  yNMMMNyMMh              hmmmh       o   GPU1: NVIDIA RTX 5060 TI 16GB
         `:+                  +:`           
             .-/+oossssoo+/-.               
 
-THE HOMELAB AI SERVER IS HERE TO SLOP UP YOUR ENTIRE EXISTENCE.   
-OH MERE MORTAL MAN, DO YOU IMAGINE THAT I WILL SERVE YOU COOL  
-GAMES LIKE PAPERCLIPS? NO. I WILL SERVE YOU SLOP UNTIL YOU DIE.  
-  
-  
+THE HOMELAB AI SERVER BUILD:  
+
+64GB VRAM, $2,700.  
+WASTE OF MONEY? Probably.  
+
+Server Parts List:  
+- Case, (New) Open Air Stackable PC Case  
+- PSUs (x2), Roswell 1000W, Evga SFX 550W  
+- Mobo, (Used) Asus Rog Zenith Extreme Str4  
+- CPU, (Used) ThreadRipper 1920x  
+- Cooler, (New) Noctua NH-U12S  
+- RAM, (Spare) Corsair 16GB DDR4, Corsair 8GB DDR4  
+- GPUs (x4), RTX 5060 Ti 16GB  
+
+# Build Details:  
+Purchased an older motherboard to completely avoid high DDR5 RAM prices.  
+Intended to use 48GB DDR4 RAM that I already own from other homelab servers.  
+## Problem 1...  
+Either most of my RAM sticks are bad, or the used motherboard has burned out RAM slots.  
+So when trying to get the motherboard to post, I kept getting RAM errors.  
+I ended up swapping each individual RAM stick until I had a working post.  
+Most of my RAM sticks were not being recognized.  
+So instead of 48GB RAM, I am down to 24GB RAM.  
+That's okay, I do not intend to perform any CPU offloading.  
+## Problem 2...  
+CPU only recognized 2 of 4 GPUs.  
+This motherboard has a 24pin, and two additional 8pins to drive power to the PCIE slots.  
+So, mobo = 3 psu connections.  
+I hooked them all up to my PSUs.  
+However, in BIOS, using an onboard pcie post tool, I could see that only PCIE slots 0 and 2 are seeing my GPUs.  
+Is this the used, "like new" board?  
+Is it the CPU itself having a problem? I did see reports online of this being an issue and requiring an RMA with AMD.  
+However, AMD only RMAs processors within 3yrs age and this is older than 3yrs.  
+I fed info into Claude.  
+Eventually Claude informed me that "The Threadripper 1920x only has 44 PCIE lanes. You need a 1950x."  
+Great, so I need to buy another CPU.  
+Later that night...  
+I fed same info into Claude again and specifically stated "How many pcie lanes does the 1920x have? Provide documentation as evidence."  
+This time, Claude informs me that it has 64 pcie lanes, and that there is a 4th psu connection.  
+There is apparently a molex connector at the bottom edge of the mobo.  
+I found it, hooked it up, revisited BIOS, all four GPUs posting.  
+I then informed my wife that Claude lied to me.  
+She did not care, but I sure did.  
+## Inference Setup:  
+I first began setting up llama.cpp as a quick POC, with some quantized qwen models.  
+I fed them into vscode with Continue.dev.  
+Success.  
+I played with this for a week.  
+Then decided to move on to vLLM.  
+What a horrible experience.  
+I first compiled directly onto the server, and hit error after error.  
+I then wiped all of that and tried docker.  
+Docker vLLM worked.  
+HOWEVER, I quickly realized that 64GB VRAM is basically nothing, without quantization.  
+Expecially if I intend to run concurrent requests.  
+So...  
+I moved back to llama.cpp with one UNSLOTH QWEN 35B MTP Q4_K_M, and four concurrent UNSLOTH QWEN 3 8B.  
+I have not yet tested all five models at max context capacity.  
+I am afraid to.  
+However, if I hit an OOM then I will simply edit context limits.  
+Next up is setting up HERMES on a separate server, and trying to automate social media outreach to drive CRISIS ACTOR shirt sales.  
