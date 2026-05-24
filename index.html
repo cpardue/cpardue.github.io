@@ -384,7 +384,7 @@
 
     <div class="footer">
       <div>
-        CONTROLS: &nbsp;·&nbsp;
+        CONTROLS: &nbsp;&nbsp;
         <kbd>space</kbd> pause text &nbsp;·&nbsp;
         <kbd>+</kbd> / <kbd>−</kbd> adjust speed &nbsp;·&nbsp;
          <kbd>1</kbd>–<kbd>7</kbd> switch pages &nbsp;·&nbsp;
@@ -673,7 +673,7 @@ function initApp() {
   const urlMode  = urlParams.get("mode");
   const urlRate  = parseFloat(urlParams.get("rate"));
   const initialMode = (urlMode && GENERATORS[urlMode]) ? urlMode : "page1";
-  const initialRate = !isNaN(urlRate) ? urlRate : 87;
+  const initialRate = !isNaN(urlRate) ? urlRate : 6;
 
   setRate(initialRate);
   setMode(initialMode);
