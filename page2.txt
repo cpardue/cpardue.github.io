@@ -20,9 +20,8 @@ o  yNMMMNyMMh              hmmmh       o   GPU1: NVIDIA RTX 5060 TI 16GB
             .-/+oossssoo+/-.               
 
 THE HOMELAB AI SERVER BUILD:  
-
-64GB VRAM, $2,700.  
-WASTE OF MONEY? Probably.  
+- 64GB VRAM, $2,700.  
+- WASTE OF MONEY? Probably.  
 
 Server Parts List:  
 - Case, (New) Open Air Stackable PC Case  
@@ -48,7 +47,7 @@ CPU only recognized 2 of 4 GPUs.
 This motherboard has a 24pin, and two additional 8pins to drive power to the PCIE slots.  
 So, mobo = 3 psu connections.  
 I hooked them all up to my PSUs.  
-However, in BIOS, using an onboard pcie post tool, I could see that only PCIE slots 0 and 2 are seeing my GPUs.  
+In BIOS, using an onboard pcie post tool, I could see that only PCIE slots 0 and 2 are seeing my GPUs.  
 Is this the used, "like new" board?  
 Is it the CPU itself having a problem? I did see reports online of this being an issue and requiring an RMA with AMD.  
 However, AMD only RMAs processors within 3yrs age and this is older than 3yrs.  
@@ -78,5 +77,5 @@ So...
 I moved back to llama.cpp with one UNSLOTH QWEN 35B MTP Q4_K_M, and four concurrent UNSLOTH QWEN 3 8B.  
 I have not yet tested all five models at max context capacity.  
 I am afraid to.  
-However, if I hit an OOM then I will simply edit context limits.  
+If I hit an OOM then I will simply edit context limits.  
 Next up is setting up HERMES on a separate server, and trying to automate social media outreach to drive CRISIS ACTOR shirt sales.  
