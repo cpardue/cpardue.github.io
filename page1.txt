@@ -13,12 +13,12 @@ oss          ssssssssssssss     ssssssso   Cert: ACTIVE - TheSecOpsGroup C-AI/ML
 oss          ssssssssssssss     ssssssso   Cert: ACTIVE - Ec-Council CEH Master  
 +ssss         ssssssssssss      sssssss+   Cert: EXPIRED - CompTIA Network+  
 .ssssssss      ssssssssss      ssssssss.   Cert: EXPIRED - CompTIA Security+  
- /ssssssss                    ssssssss/    -----------  
-  +sssssssss                 ssssssss+     Linkedin: linkedin.com/in/chris-pardue/  
-   /sssssssssss               ssssss/      YouTube: youtube.com/@marineplaysairsoft/  
-    .ossssssssssssssssss      sssso.       Shop: tinynods.com/  
-      -+sssssssssssssssss   ssss+-  
-        `:+ssssssssssssssssss+:`  
+ /ssssssss                    ssssssss/    Cert Content Studied: Lots
+  +sssssssss                 ssssssss+     -----------  
+   /sssssssssss               ssssss/      Linkedin: linkedin.com/in/chris-pardue/
+    .ossssssssssssssssss      sssso.       YouTube: youtube.com/@marineplaysairsoft/ 
+      -+sssssssssssssssss   ssss+-         Online Shop: tinynods.com/ 
+        `:+ssssssssssssssssss+:`           
             .-/+oossssoo+/-.  
 .  
 .  
@@ -35,14 +35,11 @@ llama.cpp   vllm-env   launch_servers.sh   explanation.txt
 .  
 .  
 chris@chris-pardue.com:~$  cat explanation.txt  
+.
 What happened to all my old blog posts?  
 Well...  
 .  
-Man made LLM.  
-LLM made Local Github MCP.  
-Local Github MCP delete all repos.  
-Repos had old tech blog in them.  
-LLM made man do little cry cry.  
+My homelab LLM deleted them all while I was playing with MCPs.   
 .  
 So here we are.  
 I am now utilizing my home AI server to generate AI SLOP.  
@@ -51,6 +48,7 @@ See details on the AiServer page!
 .  
 With LLMs, no one needs my old tech blog content.  
 Hack the hackthebox machines on your own!  
+Quit looking at write-ups and FOR THE LOVE OF GOD don't use ChatGPT to solve. 
 .  
 .  
 .  
