@@ -1,6 +1,32 @@
-                     _                                     
-  ___ ___  _ __ ___ (_)_ __   __ _   ___  ___   ___  _ __  
- / __/ _ \| '_ ` _ \| | '_ \ / _` | / __|/ _ \ / _ \| '_ \ 
-| (_| (_) | | | | | | | | | | (_| | \__ \ (_) | (_) | | | |
- \___\___/|_| |_| |_|_|_| |_|\__, | |___/\___/ \___/|_| |_|
-                             |___/                         
+Experience:  
+  Infantry.
+    - Worked in dynamic, rapidly evolving teams and circumstances. Ie. War. 
+    - Learned how to adapt instead of complain, to take the initiative and 
+      proactively solve problems. 
+    - Excelled at learning new solutions then teaching solution to teams. 
+    - Gained crippling social anxiety, insomnia, and fear-based thinking. 
+  Technology.
+    - Consitently digs deeper into details than most peers. Ie. technically-
+      minded. Good at proactively looking through documentation. 
+    - Excells at assisting team members and customers with solving unique 
+      technical problems. 
+    - Typically will find or create solutions to problems when directly affected 
+      by them. 
+    - Very competitive. I must out-learn my co-workers. Synonym: Insecure. 
+  Extra-cirricular. 
+    - Frequents hacking-type CTF games such as HackTheBox, TryHackMe, Gandalf. 
+      Knows to check exploit-db, how to use netcat, and that notes are king. 
+    - Maintains a homelab which usually evolving to keep up with interests. 
+      Currently it is a local LLM attached to micro PC's of n8n, Hermes, etc. 
+    - Plays Airsoft on the side, to drive YouTube channel content. 
+      This is mostly a ploy to have a YouTube channel for potential future income. 
+      Upshot is improving my Virtual Meeting presence for work. 
+    - Mechanical keyboard nerd, builds and upgrades keyboards to social-engineer 
+      co-workers into thinking I am more technically sound than I really am. 
+    - Firearms. Of course I am a gun guy. And being a little autistic, I know
+      more about AR15 barrel length ballistics than I really need to. 
+  Key Take-Aways.
+    - Asset: Good at proactively learning. 
+    - Asset: Tends to dial things up to 11. 
+    - Liability: Endangers self with burn-out. 
+    - Liability: Dormant interpersonal issues. 
