@@ -1,3 +1,25 @@
+.  
+.  
+.  
+.  
+.  
+.  
+chris@chris-pardue.com:~$  ls  
+llama.cpp   vllm-env   launch_servers.sh   explanation.txt  
+.  
+.  
+.  
+.  
+.  
+.  
+chris@chris-pardue.com:~$  touch experience.txt 
+.
+.
+.
+.
+.
+chris@chris-pardue.com:~$  nano experience.txt
+
 Experience:  
   Infantry.
     - Worked in dynamic, rapidly evolving teams and circumstances. Ie. War. 
@@ -13,20 +35,34 @@ Experience:
     - Typically will find or create solutions to problems when directly affected 
       by them. 
     - Very competitive. I must out-learn my co-workers. Synonym: Insecure. 
+
   Extra-cirricular. 
     - Frequents hacking-type CTF games such as HackTheBox, TryHackMe, Gandalf. 
-      Knows to check exploit-db, how to use netcat, and that notes are king. 
+        Knows to check exploit-db, how to use netcat, and that notes are king. 
     - Maintains a homelab which usually evolving to keep up with interests. 
-      Currently it is a local LLM attached to micro PC's of n8n, Hermes, etc. 
+        Currently it is a local LLM attached to micro PC's of n8n, Hermes, etc. 
     - Plays Airsoft on the side, to drive YouTube channel content. 
-      This is mostly a ploy to have a YouTube channel for potential future income. 
-      Upshot is improving my Virtual Meeting presence for work. 
+        This is mostly a ploy to have a YouTube channel for potential future income. 
+        Upshot is improving my Virtual Meeting presence for work. 
+        Also gets to explain to kids how to become a YouTuber. 
     - Mechanical keyboard nerd, builds and upgrades keyboards to social-engineer 
-      co-workers into thinking I am more technically sound than I really am. 
+        co-workers into thinking I am more technically sound than I really am. 
     - Firearms. Of course I am a gun guy. And being a little autistic, I know
-      more about AR15 barrel length ballistics than I really need to. 
+        more about AR15 barrel length ballistics than I really need to. 
+
   Key Take-Aways.
     - Asset: Good at proactively learning. 
     - Asset: Tends to dial things up to 11. 
     - Liability: Endangers self with burn-out. 
     - Liability: Dormant interpersonal issues. 
+.
+.
+.
+.
+.
+chris@chris-pardue.com:~$  ^C
+.
+.
+.
+.
+.
