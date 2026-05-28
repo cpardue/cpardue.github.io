@@ -34,10 +34,11 @@ Experience:
       technical problems. 
     - Typically will find or create solutions to problems when directly affected 
       by them. 
-    - Very competitive. I must out-learn my co-workers. Synonym: Insecure. 
+      Ex. Golden Config Changes, Role Lookup Chatbot, MCP Plugins for Note Taking App.
+    - Very competitive. I must out-learn my co-workers. Synonyms: Tryhard, Insecure. 
 
   Extra-cirricular. 
-    - Frequents hacking-type CTF games such as HackTheBox, TryHackMe, Gandalf. 
+    - Frequents hacking-type CTF games such as HackTheBox, TryHackMe, Gandalf Challenge. 
         Knows to check exploit-db, how to use netcat, and that notes are king. 
     - Maintains a homelab which usually evolving to keep up with interests. 
         Currently it is a local LLM attached to micro PC's of n8n, Hermes, etc. 
@@ -52,7 +53,7 @@ Experience:
 
   Key Take-Aways.
     - Asset: Good at proactively learning. 
-    - Asset: Tends to dial things up to 11. 
+    - Asset: Tryhard, tends to dial things up to 11. 
     - Liability: Endangers self with burn-out. 
     - Liability: Dormant interpersonal issues. 
 .
