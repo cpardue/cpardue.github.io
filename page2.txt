@@ -100,7 +100,23 @@ Works much better with tool calling.
 I have not yet tested all five endpoints (Qwen3.6 x1, Qwen3 x4) at max context capacity.  
 I am afraid to.  
 If I hit an OOM then I will simply edit context limits.  
-Next up is setting up HERMES on a separate server, and trying to automate social media outreach to drive CRISIS ACTOR shirt sales.  
+Next up is setting up HERMES on a separate server, and trying to automate social media outreach to drive CRISIS ACTOR shirt sales. 
+.  
+.  
+.  
+## Chapter 6...  
+Hermes Agent is up and running smoothly. 
+My inference engine now serves qwen3.6 with four parellel context windows of 128k each. 
+They are leveraged by a dedicated Hermes Agent server. 
+The Hermes Agent server is connected to some social media platforms via API. 
+The plan:
+Polls for top keywords past 24hrs. 
+Checks list of socials for high impression videos, download the winner. 
+Randomly selects product link. 
+Randomly selects description text. 
+Appends keywords. 
+Uploads as new post to social media platforms. 
+To be continued...
 .  
 .  
 .  
