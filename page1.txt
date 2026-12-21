@@ -1,57 +1,25 @@
-chris@chris-pardue.com:~$ neofetch  
-  
-            .-/+oossssoo+/-.               Name: Chris Pardue  
-        `:+ssssssssssssssssss+:`           -----------  
-      -+ssssssssssssssssssyyssss+-         Profession: Cybersecurity  
-    .ossssssssssssssssss      sssso.       Role: Product SME  
-   /sssssssssss               ssssss/      Prev Life: Combat Infantryman  
-  +sssssssss                 ssssssss+     Hobbies: YouTuber, Shirt Seller, Tech  
- /ssssssss                    ssssssss/    Country: United States  
-.ssssssss      ssssssssss      ssssssss.   -----------  
-+ssss         ssssssssssss      sssssss+   Education: College Drop-out  
-oss          ssssssssssssss     ssssssso   Cert: ACTIVE - TheSecOpsGroup C-AI/MLPen  
-oss          ssssssssssssss     ssssssso   Cert: ACTIVE - Ec-Council CEH Master  
-+ssss         ssssssssssss      sssssss+   Cert: EXPIRED - CompTIA Network+  
-.ssssssss      ssssssssss      ssssssss.   Cert: EXPIRED - CompTIA Security+  
- /ssssssss                    ssssssss/    Cert Content Studied: Lots
-  +sssssssss                 ssssssss+     -----------  
-   /sssssssssss               ssssss/      Linkedin: linkedin.com/in/chris-pardue/
-    .ossssssssssssssssss      sssso.       YouTube: youtube.com/@marineplaysairsoft/ 
-      -+sssssssssssssssss   ssss+-         Online Shop: tinynods.com/ 
-        `:+ssssssssssssssssss+:`           
-            .-/+oossssoo+/-.  
-.  
-.  
-.  
-.  
-.  
-.  
-chris@chris-pardue.com:~$  ls  
-llama.cpp   vllm-env   launch_servers.sh   explanation.txt  
-.  
-.  
-.  
-.  
-.  
-.  
-chris@chris-pardue.com:~$  cat explanation.txt  
-.
-What happened to all my old blog posts?  
-Well...  
-.  
-My homelab LLM deleted them all while I was playing with MCPs.   
-.  
-So here we are.  
-I am now utilizing my home AI server to generate AI SLOP.  
-Homelab LLM Server ROCKS. 
-See details on the AiServer page!
-.  
-With LLMs, no one needs my old tech blog content.  
-Hack the hackthebox machines on your own!  
-Quit looking at write-ups and FOR THE LOVE OF GOD don't use ChatGPT to solve. 
-.  
-.  
-.  
-.  
-.  
-.  
+Chris Pardue  
+Born in Texas.  
+Raised in the Marine Corps, 2002-2006 & 2007-2009.  
+0311 Rifleman by choice.  
+2BN 3MAR G Co: Cobra Gold 2003, 31st MEUSOC, Maritime Special Purpose Force - Direct Action Platoon, SOTG CQC School, Amphibious Raider, Thai Marine Trainer, Helicopter Company - Fast Rope Hero - Heli Dunker Qualified, Official Nautical Navigator trained via Coronado Bay, JBAD PRT Afghanistan, Kunar Province - Operation Redwings Main Clearing Force, Trailer for the Kiwis, indirect fire catcher, hard knocker, destroyer of weapon caches, all-star HMMV driver & poorly executed IED survivor, Lcpl Underground to Super-Senior Cpl status.  
+3BN 6MAR L Co: Retread & internally dead, Combat Hunter lvl 3, Iraq Fallujah 2008 - JSS Cross, Medically Retired.  
+From lost & homeless to Sober King: Physical Security at NISPOM FOCI Industrial Complex, transitioned to IT.  
+First IT Job - Sysadmin  
+Gained Comptia Net+  
+Gained Comptia Sec+  
+Second IT Job - MSP Projects  
+Gained EcCouncil CEH  
+Third IT Job - Vendor Email Security SME: 13 Recognition Awards, 1 Achievement Award for Driving the Highest Level of Achievement
+VA Vet Center Therapy --> "Stop pretending to be a normal civilian"  
+youtube.com/@marineplaysairsoft founded  
+Gained EcCouncil CEH Practical  
+Gained TheSecOpsGroup C-AI/MLPen  
+Gained Cisco AI Technical Practitioner  
+Third IT Job - Vendor Email/Endpoint/Proxy Security SME  
+tinynods.com founded, killed  
+crisisactorshirt.com founded  
+fuddproshop.com founded  
+
+The list is currently growing. Will add more in a few more years.  
+All of this was vibe coded from my homelab AI Server in the days of Qwen 3.8.  
