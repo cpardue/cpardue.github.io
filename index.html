@@ -3,683 +3,679 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visit the shop for non-AI slop</title>
-
-<!-- Google Analytics: placeholder -->
+<title>Chris Pardue — Mind Map</title>
 <style>
-  :root {
-    --bg:        #020008;
-    --bg2:       #0a0a14;
-    --bg3:       #10101c;
-    --border:    #1a1a2e;
-    --border2:   #2a2a40;
-    --fg:        #ffffff;
-    --dim:       #666680;
-    --accent:    #46eec9;
-    --accent-glow: rgba(70, 238, 201, 0.32);
-    --paused:    #ff6b8a;
-  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  * { box-sizing: border-box; }
-
-  html, body { height: 100%; }
-
-  body {
-    margin: 0;
-    background:
-      radial-gradient(circle at 20% 0%, rgba(70,238,201,0.06), transparent 40%),
-      radial-gradient(circle at 80% 100%, rgba(70,238,201,0.05), transparent 50%),
-      var(--bg);
-    color: var(--fg);
-    font: 14px/1.55 ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-    display: flex;
-    justify-content: center;
-    padding: 28px 20px;
-  }
-
-  .container {
-    width: 100%;
-    max-width: 920px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 4px;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .cursor {
-    display: inline-block;
-    color: var(--accent);
-    animation: blink 1s steps(2) infinite;
-  }
-
-  @keyframes blink {
-    0%, 50% { opacity: 1; }
-    50.01%, 100% { opacity: 0; }
-  }
-
-  .tagline {
-    color: var(--dim);
-    font-size: 12px;
-  }
-
-  .repo-link, .link-btn {
-    color: var(--dim);
-    text-decoration: none;
-    border: none;
-    border-bottom: 1px dashed var(--border2);
-    background: none;
-    font: inherit;
-    font-size: 12px;
-    padding: 0;
-    cursor: pointer;
-    transition: color 0.12s, border-color 0.12s;
-  }
-  .repo-link:hover, .link-btn:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-  .link-btn.copied {
-    color: var(--string);
-    border-bottom-color: var(--string);
-  }
-
-  .subtitle {
-    margin: -2px 0 6px;
-    font-size: 19px;
-    font-weight: 500;
-    color: var(--fg);
-    letter-spacing: -0.005em;
-    line-height: 1.35;
-  }
-  .subtitle .hl { color: var(--accent); }
-  .subtitle em {
-    font-style: italic;
-    color: var(--fg);
-    opacity: 0.85;
-  }
-
-  .row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .pill {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    color: var(--fg);
-    padding: 8px 16px;
-    border-radius: 999px;
-    font: inherit;
-    font-size: 13px;
-    cursor: pointer;
-    transition: background 0.12s, border-color 0.12s, color 0.12s, transform 0.08s, box-shadow 0.18s;
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #1a1a2e;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    cursor: grab;
     user-select: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    line-height: 1;
   }
 
-  .pill:hover {
-    border-color: var(--border2);
-    background: var(--bg3);
+  body.dragging { cursor: grabbing; }
+
+  canvas {
+    display: block;
+    width: 100%; height: 100%;
   }
 
-  .pill:active { transform: translateY(1px); }
-
-  .pill.active {
-    background: var(--accent);
-    color: var(--bg);
-    border-color: var(--accent);
-    box-shadow: 0 0 18px var(--accent-glow);
-  }
-
-  .pill kbd {
-    font: inherit;
-    font-size: 10px;
-    color: var(--dim);
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1px 5px;
-    line-height: 1.2;
-  }
-  .pill.active kbd {
-    color: rgba(13,13,18,0.7);
-    background: rgba(13,13,18,0.12);
-    border-color: rgba(13,13,18,0.18);
-  }
-
-  .rate-bar {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 18px;
-    align-items: center;
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 18px;
-  }
-
-  .rate-display {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    min-width: 130px;
-  }
-
-  .rate-num {
-    font-size: 30px;
-    font-weight: 600;
-    color: var(--accent);
-    letter-spacing: -0.02em;
-    transition: text-shadow 0.25s, transform 0.18s;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-  }
-
-  .rate-num.bump {
-    text-shadow: 0 0 26px var(--accent-glow);
-    transform: scale(1.06);
-  }
-
-  .rate-unit { color: var(--dim); font-size: 12px; }
-
-  input[type="range"] {
-    width: 100%;
-    -webkit-appearance: none;
-    appearance: none;
-    background: transparent;
-    height: 22px;
-    cursor: pointer;
-    margin: 0;
-  }
-  input[type="range"]::-webkit-slider-runnable-track {
-    height: 4px; background: var(--border); border-radius: 2px;
-  }
-  input[type="range"]::-moz-range-track {
-    height: 4px; background: var(--border); border-radius: 2px;
-  }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 16px; height: 16px;
-    border-radius: 50%;
-    background: var(--accent);
-    margin-top: -6px;
-    box-shadow: 0 0 12px var(--accent-glow);
-    border: none;
-    transition: transform 0.1s;
-  }
-  input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
-  input[type="range"]::-moz-range-thumb {
-    width: 16px; height: 16px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: none;
-    box-shadow: 0 0 12px var(--accent-glow);
-  }
-
-  .step-btns {
-    display: flex; gap: 6px;
-  }
-
-  .icon-btn {
-    width: 34px; height: 34px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--fg);
+  #tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: #16213e;
+    border: 1px solid #46eec955;
+    color: #e0e0e8;
+    padding: 10px 14px;
     border-radius: 8px;
-    cursor: pointer;
-    font: inherit;
-    font-size: 16px;
-    display: grid; place-items: center;
-    transition: border-color 0.12s, color 0.12s, transform 0.08s;
-  }
-  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .icon-btn:active { transform: translateY(1px); }
-
-  .output {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    min-height: 360px;
-    height: 56vh;
-    overflow-y: auto;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-    line-height: 1.65;
-    position: relative;
-    transition: opacity 0.2s;
-    font-size: 14px;
-    scrollbar-color: var(--border2) transparent;
-    scrollbar-width: thin;
-  }
-  .output::-webkit-scrollbar { width: 8px; }
-  .output::-webkit-scrollbar-track { background: transparent; }
-   .output::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
-
-   body.paused .output { opacity: 0.55; }
-
-   #cursor-end {
-     color: var(--accent);
-     animation: blink 1s steps(2) infinite;
-     margin-left: 1px;
-   }
-   body.paused #cursor-end { animation: none; opacity: 0.3; }
-
-   .footer {
-    color: var(--dim);
-    font-size: 11.5px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 0 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 280px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 12px rgba(70,238,201,0.1);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
   }
 
-  .footer kbd {
-    font: inherit;
-    background: var(--bg2);
-    padding: 2px 6px;
-    border-radius: 4px;
-    border: 1px solid var(--border);
-    color: var(--fg);
-    font-size: 11px;
-  }
+  #tooltip.visible { opacity: 1; }
 
-  .pause-badge {
-    display: none;
-    color: var(--paused);
+  #tooltip .tt-title {
     font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-  body.paused .pause-badge { display: inline; }
-
-   /* -- token counter -- */
-  .footer-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .token-count {
-    color: var(--dim);
-    font-size: 11.5px;
-    font-variant-numeric: tabular-nums;
-    transition: color 0.15s;
-  }
-  .token-count.hidden {
-    display: none;
+    color: #46eec9;
+    margin-bottom: 4px;
+    font-size: 14px;
   }
 
-  @media (max-width: 640px) {
-    body { padding: 16px 12px; }
-    .rate-bar { grid-template-columns: 1fr auto; row-gap: 12px; }
-    .rate-bar input[type="range"] { grid-column: 1 / -1; }
-    h1 { font-size: 18px; }
-    .rate-num { font-size: 24px; }
-    .subtitle { font-size: 16px; }
+  #tooltip .tt-url {
+    font-size: 11px;
+    color: #8888aa;
+    word-break: break-all;
+  }
+
+  #instructions {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #666680;
+    font-size: 12px;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    z-index: 100;
+  }
+
+  #instructions span {
+    background: #16213e;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid #2a2a4a;
   }
 </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1><span class="cursor">▍</span>chris-pardue.com</h1>
-      <div class="tagline">
-        forked from github.com/MikeVeerman/tokenspeed&nbsp;·&nbsp;
-        <a class="repo-link" href="https://crisisactorshirt.com" target="_blank" rel="noopener">SHOP</a>
-        &nbsp;·&nbsp;
-        <button class="link-btn" id="shareBtn" type="button" title="Copy link with current rate & mode">share</button>
-      </div>
-    </header>
 
-    <p class="subtitle">Visit the <a href="https://crisisactorshirt.com">shop</a> for non-AI slop</p>
+<canvas id="canvas"></canvas>
 
-    <div class="row" id="modes" role="tablist" aria-label="Mode">
-      <button class="pill" data-mode="page1"><kbd>1</kbd>WhoAmI</button>
-      <button class="pill" data-mode="page2"><kbd>2</kbd>AIserver</button>
-      <button class="pill" data-mode="page3"><kbd>3</kbd>Experience</button>
-      <button class="pill" data-mode="page4"><kbd>4</kbd>PromptInj</button>
-      <button class="pill" data-mode="page5"><kbd>5</kbd>PENDING</button>
-      <button class="pill" data-mode="page6"><kbd>6</kbd>Lrn2Career</button>
-      <button class="pill" data-mode="page7"><kbd>7</kbd>BUYaSHIRT</button>
-      <!-- <button class="pill" data-mode="page8"><kbd>8</kbd>ComingSoon</button> -->
-      <!-- <button class="pill" data-mode="page9"><kbd>9</kbd>ComingSoon</button> -->
-    </div>
+<div id="tooltip">
+  <div class="tt-title"></div>
+  <div class="tt-desc"></div>
+  <div class="tt-url"></div>
+</div>
 
-    <div class="rate-bar">
-      <div class="rate-display">
-        <span class="rate-num" id="rateNum">30</span>
-        <span class="rate-unit">tok/s</span>
-      </div>
-      <input type="range" id="rateSlider" min="0" max="100" step="0.1" value="60" aria-label="Rate">
-      <div class="step-btns">
-        <button class="icon-btn" id="rateDown" title="slower (−)" aria-label="slower">−</button>
-        <button class="icon-btn" id="rateUp" title="faster (+)" aria-label="faster">+</button>
-      </div>
-    </div>
+<div id="instructions">
+  <span>Scroll to zoom &middot; Drag to pan &middot; Hover for info &middot; Click to visit</span>
+</div>
 
-    <div class="output" id="output" tabindex="0" aria-live="polite"><span id="cursor-end">▍</span></div>
+<script>
+// ─── Data ────────────────────────────────────────────────────────────────
 
-    <div class="footer">
-      <div>
-        CONTROLS: &nbsp;&nbsp;
-        <kbd>space</kbd> pause text &nbsp;·&nbsp;
-        <kbd>+</kbd> / <kbd>−</kbd> adjust speed &nbsp;·&nbsp;
-         <kbd>1</kbd>–<kbd>7</kbd> switch pages &nbsp;·&nbsp;
-        <kbd>n</kbd> toggle token counter
-      </div>
-      <div class="footer-right">
-        <span class="token-count" id="tokenCount">0 tokens</span>
-        <span class="pause-badge">⏸ PAUSED</span>
-      </div>
-    </div>
-
-    <article class="article">
-      <p class="lede">
-        Hi. This is Chris Pardue, your <em>web admin</em>.  
-        Is this an extension of my resume, or a geocities site? It's hard to tell.  
-      </p>
-
-      <h3>Instructions</h3>
-      <ul>
-        <li><strong>SHOP</strong> — Visit the online store by clicking SHOP in the top right.</li>
-        <li><strong>NAVIGATION</strong> — Use keyboard keys 1, 2...7 to navigate the pages. Or just click them above.</li>
-        <li><strong>CONTROLS</strong> — Adjust speed with the controls above and below the scrolling text window.</li>
-        <li><strong>THANKS</strong> — Thank you for stopping by, whether it's for one year or one second.</li>
-      </ul>
-    </article>
-  </div>
-
-<script type="module">
-"use strict";
-
-const MIN_RATE   = 0.05;
-const MAX_RATE   = 2000;
-const RATE_STEP  = 1.25;
-const MAX_NODES   = 5000;
-const TRIM_TO     = 3500;
-const MAX_PER_FRAME = 300;
-
-const PAGE_FILES = [
-  "page1.txt","page2.txt","page3.txt","page4.txt",
-  "page5.txt","page6.txt","page7.txt","page8.txt","page9.txt"
+const NODES = [
+  {
+    id: "center",
+    label: "Chris Pardue",
+    url: null,
+    desc: "Personal hub — projects, tools, and content.",
+    isCenter: true,
+    radius: 52,
+    color: "#46eec9",
+    textColor: "#0d0d18"
+  },
+  {
+    id: "jsonbff",
+    label: "JSON Beautify",
+    url: "https://jsonbff.com",
+    desc: "Beautify, format, and fix JSON data online. A quick utility for developers working with JSON.",
+    radius: 38,
+    color: "#7c6ff7",
+    textColor: "#ffffff"
+  },
+  {
+    id: "cehstudy",
+    label: "CEHstudy.com",
+    url: "https://cehstudy.com",
+    desc: "Study resources for the Certified Ethical Hacker (CEH) certification exam.",
+    radius: 38,
+    color: "#e94560",
+    textColor: "#ffffff"
+  },
+  {
+    id: "simplelogsearch",
+    label: "SimpleLogSearch",
+    url: "https://simplelogsearch.com",
+    desc: "A simple tool for searching and analyzing log files quickly.",
+    radius: 38,
+    color: "#f5a623",
+    textColor: "#0d0d18"
+  },
+  {
+    id: "marineplays",
+    label: "MarinePlaysAirsoft",
+    url: "https://youtube.com/@MarinePlaysAirsoft",
+    desc: "YouTube channel — airsoft gameplay and content from a Marine.",
+    radius: 38,
+    color: "#ff4444",
+    textColor: "#ffffff"
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    url: "https://www.linkedin.com/in/chris-pardue/",
+    desc: "Professional profile — connect on LinkedIn for career and networking.",
+    radius: 38,
+    color: "#0a66c2",
+    textColor: "#ffffff"
+  },
+  {
+    id: "crisisactor",
+    label: "CrisisActorShirt.com",
+    url: "https://crisisactorshirt.com",
+    desc: "T-shirt shop — crisis actor themed apparel and merchandise.",
+    radius: 38,
+    color: "#e94560",
+    textColor: "#ffffff"
+  },
+  {
+    id: "fuddproshop",
+    label: "The Fudd Pro Shop",
+    url: "https://fuddproshop.com",
+    desc: "Pro shop for shooting sports — gear, accessories, and firearms supplies.",
+    radius: 38,
+    color: "#4a9e6e",
+    textColor: "#ffffff"
+  },
+  {
+    id: "budget",
+    label: "Super Simple Monthly Budget",
+    url: "https://supersimplemonthlybudget.com",
+    desc: "A super simple approach to monthly budgeting — track income and expenses without complexity.",
+    radius: 38,
+    color: "#5b8def",
+    textColor: "#ffffff"
+  }
 ];
 
-const TEXTS = await Promise.all(
-  PAGE_FILES.map(f => fetch(f).then(r => r.text()))
-);
-const TEXT1 = TEXTS[0].split(" ");
-const TEXT2 = TEXTS[1].split(" ");
-const TEXT3 = TEXTS[2].split(" ");
-const TEXT4 = TEXTS[3].split(" ");
-const TEXT5 = TEXTS[4].split(" ");
-const TEXT6 = TEXTS[5].split(" ");
-const TEXT7 = TEXTS[6].split(" ");
-const TEXT8 = TEXTS[7].split(" ");
-const TEXT9 = TEXTS[8].split(" ");
+// ─── Canvas Setup ────────────────────────────────────────────────────────
 
-function* proseTokens(textArray) {
-  let i = 0;
-  while (true) {
-    const word = textArray[i % textArray.length];
-    i++;
-    yield word + " ";
-  }
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const tooltip = document.getElementById("tooltip");
+const instructions = document.getElementById("instructions");
+
+let W, H, dpr;
+
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = W + "px";
+  canvas.style.height = H + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-const GENERATORS = { page1: () => proseTokens(TEXT1), page2: () => proseTokens(TEXT2), page3: () => proseTokens(TEXT3), page4: () => proseTokens(TEXT4), page5: () => proseTokens(TEXT5), page6: () => proseTokens(TEXT6), page7: () => proseTokens(TEXT7), page8: () => proseTokens(TEXT8), page9: () => proseTokens(TEXT9) };
+resize();
+window.addEventListener("resize", resize);
 
-// ---- state + UI ----
+// ─── Viewport (pan & zoom) ──────────────────────────────────────────────
 
-const output       = document.getElementById("output");
-const cursorEnd    = document.getElementById("cursor-end");
-const rateNum      = document.getElementById("rateNum");
-const rateSlider   = document.getElementById("rateSlider");
+let camX = 0, camY = 0, zoom = 1;
+const MIN_ZOOM = 0.3;
+const MAX_ZOOM = 4;
 
-let rate = 30;
-let paused = false;
-let mode = null;
-let gen = null;
-let raf = null;
-let lastTime = 0;
-let accumulator = 0;
-let pauseUntil = 0;
-
-// -- token counter --
-let tokenCount = 0;
-let tokenCountVisible = true;
-const tokenCountEl = document.getElementById("tokenCount");
-
-const LOG_RANGE = Math.log(MAX_RATE / MIN_RATE);
-const rateToSlider = r => 100 * Math.log(r / MIN_RATE) / LOG_RANGE;
-const sliderToRate = v => MIN_RATE * Math.exp((v / 100) * LOG_RANGE);
-
-function formatRate(r) {
-  if (r >= 100) return Math.round(r).toString();
-  if (r >= 10)  return r.toFixed(1).replace(/\.0$/, "");
-  return r.toFixed(2).replace(/\.?0+$/, "");
+function screenToWorld(sx, sy) {
+  return {
+    x: (sx - W / 2) / zoom + camX,
+    y: (sy - H / 2) / zoom + camY
+  };
 }
 
-function setRate(r, fromSlider = false) {
-  rate = Math.max(MIN_RATE, Math.min(MAX_RATE, r));
-  rateNum.textContent = formatRate(rate);
-  rateNum.classList.remove("bump");
-  void rateNum.offsetWidth;
-  rateNum.classList.add("bump");
-  if (!fromSlider) rateSlider.value = rateToSlider(rate);
-  syncURL();
+function worldToScreen(wx, wy) {
+  return {
+    x: (wx - camX) * zoom + W / 2,
+    y: (wy - camY) * zoom + H / 2
+  };
 }
 
-function clearOutput() {
-  while (output.firstChild && output.firstChild !== cursorEnd) {
-    output.removeChild(output.firstChild);
-  }
-  if (!output.contains(cursorEnd)) output.appendChild(cursorEnd);
-  tokenCount = 0;
-  if (tokenCountVisible) {
-    tokenCountEl.textContent = "0 tokens";
-  }
-}
+// ─── Node State ─────────────────────────────────────────────────────────
 
-function setMode(m) {
-  if (m === mode) return;
-  mode = m;
-  gen = GENERATORS[m]();
-  document.querySelectorAll("[data-mode]").forEach(b => {
-    b.classList.toggle("active", b.dataset.mode === m);
+const nodeState = {};
+
+function initPositions() {
+  const childNodes = NODES.filter(n => !n.isCenter);
+  const count = childNodes.length;
+  const spreadRadius = 260;
+
+  // Center node at origin
+  nodeState["center"] = { x: 0, y: 0, vx: 0, vy: 0 };
+
+  childNodes.forEach((node, i) => {
+    const angle = (i / count) * Math.PI * 2 - Math.PI / 2;
+    nodeState[node.id] = {
+      x: Math.cos(angle) * spreadRadius,
+      y: Math.sin(angle) * spreadRadius,
+      vx: 0, vy: 0
+    };
   });
-  clearOutput();
-  lastTime = performance.now();
-  accumulator = 0;
-  pauseUntil = 0;
-  start();
-  syncURL();
 }
 
-function syncURL() {
-  if (!mode) return;
-  const params = new URLSearchParams();
-  params.set("rate", formatRate(rate));
-  params.set("mode", mode);
-  history.replaceState(null, "", "?" + params.toString());
-}
+initPositions();
 
-function setPaused(p) {
-  paused = p;
-  document.body.classList.toggle("paused", paused);
-  if (!paused) {
-    lastTime = performance.now();
-    accumulator = 0;
-    start();
+// ─── Physics (simple spring + repulsion) ────────────────────────────────
+
+const SPRING_LENGTH = 260;
+const SPRING_STRENGTH = 0.008;
+const REPULSION = 8000;
+const DAMPING = 0.85;
+const CENTER_PULL = 0.002;
+
+function simulate() {
+  const nodes = NODES.map(n => ({ id: n.id, ...nodeState[n.id] }));
+
+  // Spring forces (connections to center)
+  for (let i = 1; i < nodes.length; i++) {
+    const a = nodeState["center"];
+    const b = nodes[i];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+    const force = (dist - SPRING_LENGTH) * SPRING_STRENGTH;
+    const fx = (dx / dist) * force;
+    const fy = (dy / dist) * force;
+    nodeState["center"].vx += fx;
+    nodeState["center"].vy += fy;
+    b.vx -= fx;
+    b.vy -= fy;
   }
-}
 
-function trim() {
-  const total = output.childNodes.length;
-  if (total > MAX_NODES) {
-    const drop = total - TRIM_TO;
-    for (let i = 0; i < drop; i++) {
-      const first = output.firstChild;
-      if (first === cursorEnd || !first) break;
-      output.removeChild(first);
-    }
-  }
-}
-
-function frame(now) {
-  raf = null;
-  if (!gen || paused) return;
-  if (now < pauseUntil) { raf = requestAnimationFrame(frame); return; }
-  const dt = (now - lastTime) / 1000;
-  lastTime = now;
-  accumulator += Math.min(dt, 0.1) * rate;
-  let n = Math.floor(accumulator);
-  if (n > 0) {
-    accumulator -= n;
-    if (n > MAX_PER_FRAME) n = MAX_PER_FRAME;
-    let html = "";
-    for (let i = 0; i < n; i++) {
-      const token = gen.next().value;
-      if (typeof token === "object" && token !== null && token.pause) {
-        pauseUntil = performance.now() + token.pause * 1000;
-        accumulator = 0;
-        break;
+  // Repulsion between all nodes
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodeState[nodes[i].id];
+      const b = nodeState[nodes[j].id];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const distSq = dx * dx + dy * dy;
+      const dist = Math.sqrt(distSq) || 1;
+      if (dist < 400) {
+        const force = REPULSION / distSq;
+        const fx = (dx / dist) * force;
+        const fy = (dy / dist) * force;
+        a.vx -= fx;
+        a.vy -= fy;
+        b.vx += fx;
+        b.vy += fy;
       }
-      html += token;
-    }
-    if (html) {
-      cursorEnd.insertAdjacentHTML("beforebegin", html);
-      output.scrollTop = output.scrollHeight;
-      trim();
-    }
-    tokenCount += n;
-    if (tokenCountVisible) {
-      tokenCountEl.textContent = tokenCount.toLocaleString() + " tokens";
     }
   }
-  raf = requestAnimationFrame(frame);
+
+  // Pull center toward origin
+  nodeState["center"].vx -= nodeState["center"].x * CENTER_PULL;
+  nodeState["center"].vy -= nodeState["center"].y * CENTER_PULL;
+
+  // Apply velocity
+  for (const n of NODES) {
+    const s = nodeState[n.id];
+    s.vx *= DAMPING;
+    s.vy *= DAMPING;
+    s.x += s.vx;
+    s.y += s.vy;
+  }
 }
 
-function start() {
-  if (raf || paused || !gen) return;
-  lastTime = performance.now();
-  raf = requestAnimationFrame(frame);
+// ─── Hover & Interaction State ──────────────────────────────────────────
+
+let hoveredNode = null;
+let hoverAnim = {};  // id -> { dip: 0..1, scale: 1..1.15 }
+NODES.forEach(n => { hoverAnim[n.id] = { dip: 0, scale: 1 }; });
+
+let mouseX = 0, mouseY = 0;
+let isDragging = false;
+let dragStartX, dragStartY, camStartX, camStartY;
+let hasInteracted = false;
+
+// ─── Hit Testing ────────────────────────────────────────────────────────
+
+function hitTest(sx, sy) {
+  const world = screenToWorld(sx, sy);
+  for (let i = NODES.length - 1; i >= 0; i--) {
+    const n = NODES[i];
+    const s = nodeState[n.id];
+    const dx = world.x - s.x;
+    const dy = world.y - s.y;
+    const r = n.radius * hoverAnim[n.id].scale + 4;
+    if (dx * dx + dy * dy <= r * r) return n;
+  }
+  return null;
 }
 
-// ---- wiring ----
+// ─── Drawing ────────────────────────────────────────────────────────────
 
-document.querySelectorAll("[data-mode]").forEach(b => {
-  b.addEventListener("click", () => { setMode(b.dataset.mode); b.blur(); });
-});
+function drawConnection(fromId, toId) {
+  const from = nodeState[fromId];
+  const to = nodeState[toId];
+  const s1 = worldToScreen(from.x, from.y);
+  const s2 = worldToScreen(to.x, to.y);
 
-document.getElementById("rateUp").addEventListener("click",   e => { setRate(rate * RATE_STEP); e.currentTarget.blur(); });
-document.getElementById("rateDown").addEventListener("click", e => { setRate(rate / RATE_STEP); e.currentTarget.blur(); });
+  ctx.beginPath();
+  ctx.moveTo(s1.x, s1.y);
+  ctx.lineTo(s2.x, s2.y);
+  ctx.strokeStyle = "rgba(70, 238, 201, 0.15)";
+  ctx.lineWidth = 2 * zoom;
+  ctx.stroke();
+}
 
-rateSlider.addEventListener("input", e => setRate(sliderToRate(parseFloat(e.target.value)), true));
+function drawNode(node) {
+  const s = nodeState[node.id];
+  const screen = worldToScreen(s.x, s.y);
+  const anim = hoverAnim[node.id];
+  const r = node.radius * anim.scale * zoom;
+  const dipOffset = anim.dip * 3 * zoom;
 
-document.addEventListener("keydown", e => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.target.matches("textarea, input:not([type='range'])")) return;
-  const k = e.key;
-  if (k === " ") {
-    e.preventDefault();
-    setPaused(!paused);
-  } else if (k === "+" || k === "=") {
-    e.preventDefault();
-    setRate(rate * RATE_STEP);
-  } else if (k === "-" || k === "_") {
-    e.preventDefault();
-    setRate(rate / RATE_STEP);
-  } else if (k === "1") {
-    setMode("page1");
-  } else if (k === "2") {
-    setMode("page2");
-  } else if (k === "3") {
-    setMode("page3");
-  } else if (k === "4") {
-    setMode("page4");
-  } else if (k === "5") {
-    setMode("page5");
-  } else if (k === "6") {
-    setMode("page6");
-  } else if (k === "7") {
-    setMode("page7");
-  } else if (k === "8") {
-    setMode("page8");
-  } else if (k === "9") {
-    setMode("page9");
-  } else if (k === "n" || k === "N") {
-    tokenCountVisible = !tokenCountVisible;
-    tokenCountEl.classList.toggle("hidden", !tokenCountVisible);
-    if (tokenCountVisible) {
-      tokenCountEl.textContent = tokenCount.toLocaleString() + " tokens";
+  const cx = screen.x;
+  const cy = screen.y + dipOffset;
+
+  // Glow for hovered node
+  if (anim.dip > 0.1 || anim.scale > 1.02) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + 8 * zoom, 0, Math.PI * 2);
+    const glow = ctx.createRadialGradient(cx, cy, r, cx, cy, r + 12 * zoom);
+    glow.addColorStop(0, node.color + "40");
+    glow.addColorStop(1, node.color + "00");
+    ctx.fillStyle = glow;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Shadow
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy + 2 * zoom, r, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(0,0,0,0.3)";
+  ctx.fill();
+  ctx.restore();
+
+  // Node circle
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  const grad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, 0, cx, cy, r);
+  grad.addColorStop(0, lighten(node.color, 20));
+  grad.addColorStop(1, node.color);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Border
+  ctx.strokeStyle = "rgba(255,255,255,0.15)";
+  ctx.lineWidth = 1.5 * zoom;
+  ctx.stroke();
+
+  // Label
+  const fontSize = Math.max(10, (node.isCenter ? 14 : 12) * zoom);
+  ctx.font = `${node.isCenter ? "600" : "500"} ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = node.textColor;
+
+  // Handle multi-line for long labels
+  const maxWidth = r * 1.7;
+  const words = node.label.split(" ");
+  let lines = [];
+  let currentLine = "";
+
+  for (const word of words) {
+    const testLine = currentLine ? currentLine + " " + word : word;
+    const metrics = ctx.measureText(testLine);
+    if (metrics.width > maxWidth && currentLine) {
+      lines.push(currentLine);
+      currentLine = word;
+    } else {
+      currentLine = testLine;
     }
   }
-});
+  if (currentLine) lines.push(currentLine);
 
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) {
-    lastTime = performance.now();
-    accumulator = 0;
-    start();
-  }
-});
+  const lineHeight = fontSize * 1.2;
+  const startY = cy - ((lines.length - 1) * lineHeight) / 2;
 
-document.getElementById("shareBtn").addEventListener("click", async (e) => {
-  const btn = e.currentTarget;
-  const orig = btn.textContent;
-  let ok = false;
-  try {
-    await navigator.clipboard.writeText(location.href);
-    ok = true;
-  } catch {
-    // Fallback.
-  }
-  btn.textContent = ok ? "copied!" : "copy failed";
-  btn.classList.add("copied");
-  setTimeout(() => {
-    btn.textContent = orig;
-    btn.classList.remove("copied");
-  }, 1500);
-  btn.blur();
-});
-
-// ---- init ----
-
-function initApp() {
-  const urlParams = new URLSearchParams(location.search);
-  const urlMode  = urlParams.get("mode");
-  const urlRate  = parseFloat(urlParams.get("rate"));
-  const initialMode = (urlMode && GENERATORS[urlMode]) ? urlMode : "page1";
-  const initialRate = !isNaN(urlRate) ? urlRate : 10;
-
-  setRate(initialRate);
-  setMode(initialMode);
+  lines.forEach((line, i) => {
+    ctx.fillText(line, cx, startY + i * lineHeight);
+  });
 }
 
-initApp();
+function lighten(hex, percent) {
+  const num = parseInt(hex.replace("#", ""), 16);
+  const r = Math.min(255, (num >> 16) + percent);
+  const g = Math.min(255, ((num >> 8) & 0x00FF) + percent);
+  const b = Math.min(255, (num & 0x0000FF) + percent);
+  return `rgb(${r},${g},${b})`;
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  // Background gradient
+  const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
+  bgGrad.addColorStop(0, "#1e1e3a");
+  bgGrad.addColorStop(1, "#12122a");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle grid dots
+  drawGridDots();
+
+  // Draw connections first (behind nodes)
+  for (let i = 1; i < NODES.length; i++) {
+    drawConnection("center", NODES[i].id);
+  }
+
+  // Draw nodes (center last so it's on top)
+  const sorted = [...NODES].sort((a, b) => {
+    if (a.isCenter) return 1;
+    if (b.isCenter) return -1;
+    return 0;
+  });
+  sorted.forEach(drawNode);
+}
+
+function drawGridDots() {
+  const spacing = 40 * zoom;
+  if (spacing < 8) return; // Too small, skip
+
+  const offsetX = (-camX * zoom + W / 2) % spacing;
+  const offsetY = (-camY * zoom + H / 2) % spacing;
+
+  ctx.fillStyle = "rgba(70, 238, 201, 0.04)";
+  for (let x = offsetX; x < W; x += spacing) {
+    for (let y = offsetY; y < H; y += spacing) {
+      ctx.beginPath();
+      ctx.arc(x, y, 1 * zoom, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+// ─── Animation Loop ─────────────────────────────────────────────────────
+
+function updateHoverAnimations() {
+  NODES.forEach(n => {
+    const anim = hoverAnim[n.id];
+    if (hoveredNode && hoveredNode.id === n.id) {
+      // Dip down then enlarge
+      anim.dip += (1 - anim.dip) * 0.15;
+      anim.scale += (1.12 - anim.scale) * 0.12;
+    } else {
+      anim.dip += (0 - anim.dip) * 0.1;
+      anim.scale += (1 - anim.scale) * 0.1;
+    }
+  });
+}
+
+function loop() {
+  simulate();
+  updateHoverAnimations();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+// ─── Tooltip ────────────────────────────────────────────────────────────
+
+function showTooltip(node, sx, sy) {
+  const ttTitle = tooltip.querySelector(".tt-title");
+  const ttDesc = tooltip.querySelector(".tt-desc");
+  const ttUrl = tooltip.querySelector(".tt-url");
+
+  ttTitle.textContent = node.label;
+  ttDesc.textContent = node.desc || "";
+  ttUrl.textContent = node.url ? node.url.replace(/^https?:\/\//, "") : "";
+
+  tooltip.classList.add("visible");
+
+  // Position tooltip
+  const ttRect = tooltip.getBoundingClientRect();
+  let tx = sx + 16;
+  let ty = sy - 10;
+
+  if (tx + ttRect.width > W - 10) tx = sx - ttRect.width - 16;
+  if (ty + ttRect.height > H - 10) ty = H - ttRect.height - 10;
+  if (ty < 10) ty = 10;
+
+  tooltip.style.left = tx + "px";
+  tooltip.style.top = ty + "px";
+}
+
+function hideTooltip() {
+  tooltip.classList.remove("visible");
+}
+
+// ─── Event Handlers ─────────────────────────────────────────────────────
+
+canvas.addEventListener("mousemove", (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+
+  if (isDragging) {
+    const dx = (e.clientX - dragStartX) / zoom;
+    const dy = (e.clientY - dragStartY) / zoom;
+    camX = camStartX - dx;
+    camY = camStartY - dy;
+    hideTooltip();
+    return;
+  }
+
+  const hit = hitTest(e.clientX, e.clientY);
+  if (hit !== hoveredNode) {
+    hoveredNode = hit;
+    canvas.style.cursor = hit ? "pointer" : "grab";
+    if (hit) {
+      showTooltip(hit, e.clientX, e.clientY);
+    } else {
+      hideTooltip();
+    }
+  } else if (hit) {
+    showTooltip(hit, e.clientX, e.clientY);
+  }
+});
+
+canvas.addEventListener("mousedown", (e) => {
+  isDragging = true;
+  dragStartX = e.clientX;
+  dragStartY = e.clientY;
+  camStartX = camX;
+  camStartY = camY;
+  document.body.classList.add("dragging");
+  hideTooltip();
+
+  if (!hasInteracted) {
+    hasInteracted = true;
+    instructions.style.opacity = "0";
+  }
+});
+
+canvas.addEventListener("mouseup", (e) => {
+  const wasDragging = Math.abs(e.clientX - dragStartX) > 3 || Math.abs(e.clientY - dragStartY) > 3;
+
+  if (!wasDragging && hoveredNode && hoveredNode.url) {
+    window.open(hoveredNode.url, "_blank");
+  }
+
+  isDragging = false;
+  document.body.classList.remove("dragging");
+});
+
+canvas.addEventListener("mouseleave", () => {
+  isDragging = false;
+  document.body.classList.remove("dragging");
+  hoveredNode = null;
+  hideTooltip();
+});
+
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+
+  if (!hasInteracted) {
+    hasInteracted = true;
+    instructions.style.opacity = "0";
+  }
+
+  const zoomFactor = e.deltaY > 0 ? 0.92 : 1.08;
+  const newZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom * zoomFactor));
+
+  // Zoom toward mouse position
+  const worldBefore = screenToWorld(e.clientX, e.clientY);
+  zoom = newZoom;
+  const worldAfter = screenToWorld(e.clientX, e.clientY);
+
+  camX += worldBefore.x - worldAfter.x;
+  camY += worldBefore.y - worldAfter.y;
+}, { passive: false });
+
+// Touch support for mobile
+let touchStartDist = 0;
+let touchStartZoom = 1;
+
+canvas.addEventListener("touchstart", (e) => {
+  if (e.touches.length === 2) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    touchStartDist = Math.sqrt(dx * dx + dy * dy);
+    touchStartZoom = zoom;
+  } else if (e.touches.length === 1) {
+    isDragging = true;
+    dragStartX = e.touches[0].clientX;
+    dragStartY = e.touches[0].clientY;
+    camStartX = camX;
+    camStartY = camY;
+
+    const hit = hitTest(e.touches[0].clientX, e.touches[0].clientY);
+    hoveredNode = hit;
+  }
+}, { passive: true });
+
+canvas.addEventListener("touchmove", (e) => {
+  e.preventDefault();
+
+  if (e.touches.length === 2) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    const scale = dist / touchStartDist;
+    zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, touchStartZoom * scale));
+  } else if (e.touches.length === 1 && isDragging) {
+    const moveDx = (e.touches[0].clientX - dragStartX) / zoom;
+    const moveDy = (e.touches[0].clientY - dragStartY) / zoom;
+    camX = camStartX - moveDx;
+    camY = camStartY - moveDy;
+  }
+}, { passive: false });
+
+canvas.addEventListener("touchend", (e) => {
+  if (e.touches.length === 0) {
+    if (hoveredNode && hoveredNode.url) {
+      window.open(hoveredNode.url, "_blank");
+    }
+    isDragging = false;
+    hoveredNode = null;
+    hideTooltip();
+  }
+});
+
+// ─── Start ──────────────────────────────────────────────────────────────
+
+loop();
+
+// Fade out instructions after 6 seconds regardless
+setTimeout(() => {
+  if (!hasInteracted) {
+    instructions.style.opacity = "0";
+  }
+}, 8000);
 </script>
+
 </body>
 </html>
