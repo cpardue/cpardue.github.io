@@ -337,7 +337,7 @@ function simulate() {
 
   // Repulsion between all nodes
   for (let i = 0; i < NODES.length; i++) {
-    for (let j = i + 1; j < nodes.length; j++) {
+    for (let j = i + 1; j < NODES.length; j++) {
       const a = nodeState[NODES[i].id];
       const b = nodeState[NODES[j].id];
       const dx = b.x - a.x;
