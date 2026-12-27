@@ -129,6 +129,26 @@ const NODES = [
     color: "#7c3aed",
     textColor: "#ffffff"
   },
+  {
+    id: "fuddproshop",
+    label: "The Fudd Pro Shop",
+    url: "https://fuddproshop.com",
+    desc: "Pro shop for shooting sports — gear, accessories, and firearms supplies.",
+    parent: "center",
+    radius: 42,
+    color: "#8b5cf6",
+    textColor: "#ffffff"
+  },
+  {
+    id: "crisisactor",
+    label: "THE ORIGINAL Crisis Actor Shirt",
+    url: "https://crisisactorshirt.com",
+    desc: "T-shirt shop — crisis actor themed apparel and merchandise.",
+    parent: "center",
+    radius: 42,
+    color: "#c4b5fd",
+    textColor: "#1e1e1e"
+  },
   
   // Level 2 children of LinkedIn
   {
@@ -180,28 +200,6 @@ const NODES = [
     radius: 35,
     color: "#c4b5fd",
     textColor: "#1e1e1e"
-  },
-  
-  // Level 2 children of Marine Plays Airsoft
-  {
-    id: "crisisactor",
-    label: "Crisis Actor Shirt Store",
-    url: "https://crisisactorshirt.com",
-    desc: "T-shirt shop — crisis actor themed apparel and merchandise.",
-    parent: "marineplays",
-    radius: 35,
-    color: "#a78bfa",
-    textColor: "#ffffff"
-  },
-  {
-    id: "fuddproshop",
-    label: "The Fudd Pro Shop",
-    url: "https://fuddproshop.com",
-    desc: "Pro shop for shooting sports — gear, accessories, and firearms supplies.",
-    parent: "marineplays",
-    radius: 35,
-    color: "#8b5cf6",
-    textColor: "#ffffff"
   }
 ];
 
@@ -339,7 +337,7 @@ function simulate() {
 
   // Repulsion between all nodes
   for (let i = 0; i < NODES.length; i++) {
-    for (let j = i + 1; j < NODES.length; j++) {
+    for (let j = i + 1; j < nodes.length; j++) {
       const a = nodeState[NODES[i].id];
       const b = nodeState[NODES[j].id];
       const dx = b.x - a.x;
