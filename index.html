@@ -342,8 +342,8 @@ function simulate() {
 // ─── Hover & Interaction State ──────────────────────────────────────────
 
 let hoveredNode = null;
-let hoverAnim = {};  // id -> { dip: 0..1, scale: 1..1.15 }
-NODES.forEach(n => { hoverAnim[n.id] = { dip: 0, scale: 1 }; });
+let hoverAnim = {};  // id -> { dip: 0..1, scale: 1..1.15, opacity: 0..1 }
+NODES.forEach(n => { hoverAnim[n.id] = { dip: 0, scale: 1, opacity: 1 }; });
 
 let mouseX = 0, mouseY = 0;
 let isDragging = false;
@@ -373,10 +373,20 @@ function drawConnection(fromId, toId) {
   const s1 = worldToScreen(from.x, from.y);
   const s2 = worldToScreen(to.x, to.y);
 
+  // Calculate opacity based on hover state
+  let connectionOpacity = 0.2;
+  if (hoveredNode) {
+    if (fromId === hoveredNode.id || toId === hoveredNode.id) {
+      connectionOpacity = 0.4; // Highlight connections to/from hovered node
+    } else {
+      connectionOpacity = 0.1; // Fade other connections
+    }
+  }
+
   ctx.beginPath();
   ctx.moveTo(s1.x, s1.y);
   ctx.lineTo(s2.x, s2.y);
-  ctx.strokeStyle = "rgba(124, 58, 237, 0.2)";
+  ctx.strokeStyle = `rgba(124, 58, 237, ${connectionOpacity})`;
   ctx.lineWidth = 2 * zoom;
   ctx.stroke();
 }
@@ -390,6 +400,9 @@ function drawNode(node) {
 
   const cx = screen.x;
   const cy = screen.y + dipOffset;
+
+  // Set global alpha for fade effect
+  ctx.globalAlpha = anim.opacity;
 
   // Glow for hovered node
   if (anim.dip > 0.1 || anim.scale > 1.02) {
@@ -457,6 +470,9 @@ function drawNode(node) {
   lines.forEach((line, i) => {
     ctx.fillText(line, cx, startY + i * lineHeight);
   });
+
+  // Reset global alpha
+  ctx.globalAlpha = 1;
 }
 
 function lighten(hex, percent) {
@@ -516,13 +532,22 @@ function drawGridDots() {
 function updateHoverAnimations() {
   NODES.forEach(n => {
     const anim = hoverAnim[n.id];
+    
     if (hoveredNode && hoveredNode.id === n.id) {
-      // Dip down then enlarge
+      // Hovered node: dip down, enlarge, full opacity
       anim.dip += (1 - anim.dip) * 0.15;
       anim.scale += (1.12 - anim.scale) * 0.12;
-    } else {
+      anim.opacity += (1 - anim.opacity) * 0.15;
+    } else if (hoveredNode) {
+      // Other nodes when something is hovered: fade to 60% opacity
       anim.dip += (0 - anim.dip) * 0.1;
       anim.scale += (1 - anim.scale) * 0.1;
+      anim.opacity += (0.6 - anim.opacity) * 0.15; // Fade to 60% over ~300ms
+    } else {
+      // No hover: return to normal
+      anim.dip += (0 - anim.dip) * 0.1;
+      anim.scale += (1 - anim.scale) * 0.1;
+      anim.opacity += (1 - anim.opacity) * 0.15; // Return to full opacity over ~300ms
     }
   });
 }
