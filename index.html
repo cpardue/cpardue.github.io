@@ -176,6 +176,24 @@ const NODES = [
     radius: 38,
     color: "#a78bfa",
     textColor: "#ffffff"
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    url: "https://github.com/cpardue",
+    desc: "GitHub profile — source code, projects, and open source contributions.",
+    radius: 38,
+    color: "#8b5cf6",
+    textColor: "#ffffff"
+  },
+  {
+    id: "mxrecon",
+    label: "MX Recon",
+    url: "https://github.com/cpardue/python3/tree/8ee4ddb7b5b4cfbe7f86345c66c3759ca2a38fc5/mx_recon",
+    desc: "Python tool for MX record reconnaissance and email server analysis.",
+    radius: 38,
+    color: "#a78bfa",
+    textColor: "#ffffff"
   }
 ];
 
@@ -233,7 +251,7 @@ function initPositions() {
   // Center node at origin
   nodeState["center"] = { x: 0, y: 0, vx: 0, vy: 0 };
 
-  // Asymmetric positioning with varied distances and angles
+  // Asymmetric positioning with varied distances and angles for 10 nodes
   const positions = [
     { angle: -0.4, dist: 280 },   // JSON Beautify - upper right, close
     { angle: 0.6, dist: 320 },    // CEHstudy - lower right, far
@@ -242,7 +260,9 @@ function initPositions() {
     { angle: 3.8, dist: 290 },    // LinkedIn - upper left, medium
     { angle: 4.7, dist: 260 },    // CrisisActor - top, close
     { angle: 5.6, dist: 310 },    // FuddProShop - top right, far
-    { angle: 0.1, dist: 270 }     // Budget - right, medium
+    { angle: 0.1, dist: 270 },    // Budget - right, medium
+    { angle: 2.2, dist: 380 },    // GitHub - bottom, far
+    { angle: 4.2, dist: 350 }     // MX Recon - upper left, far
   ];
 
   childNodes.forEach((node, i) => {
@@ -259,9 +279,9 @@ initPositions();
 
 // ─── Physics (simple spring + repulsion) ────────────────────────────────
 
-const SPRING_LENGTH = 280;
+const SPRING_LENGTH = 300;
 const SPRING_STRENGTH = 0.006;
-const REPULSION = 10000;
+const REPULSION = 12000;
 const DAMPING = 0.85;
 const CENTER_PULL = 0.0015;
 
