@@ -95,14 +95,50 @@
 // ─── Data ────────────────────────────────────────────────────────────────
 
 const NODES = [
+  // Root node
   {
     id: "center",
     label: "Chris Pardue",
     url: null,
     desc: "Personal hub — projects, tools, and content.",
     isCenter: true,
+    parent: null,
     radius: 52,
     color: "#7c3aed",
+    textColor: "#ffffff"
+  },
+  
+  // Level 1 children of center
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    url: "https://www.linkedin.com/in/chris-pardue/",
+    desc: "Professional profile — connect on LinkedIn for career and networking.",
+    parent: "center",
+    radius: 42,
+    color: "#a78bfa",
+    textColor: "#ffffff"
+  },
+  {
+    id: "marineplays",
+    label: "Marine Plays Airsoft",
+    url: "https://youtube.com/@MarinePlaysAirsoft",
+    desc: "YouTube channel — airsoft gameplay and content from a Marine.",
+    parent: "center",
+    radius: 42,
+    color: "#7c3aed",
+    textColor: "#ffffff"
+  },
+  
+  // Level 2 children of LinkedIn
+  {
+    id: "mxrecon",
+    label: "MX Recon",
+    url: "https://github.com/cpardue/python3/tree/8ee4ddb7b5b4cfbe7f86345c66c3759ca2a38fc5/mx_recon",
+    desc: "Python tool for MX record reconnaissance and email server analysis.",
+    parent: "linkedin",
+    radius: 35,
+    color: "#8b5cf6",
     textColor: "#ffffff"
   },
   {
@@ -110,8 +146,19 @@ const NODES = [
     label: "JSON Beautify",
     url: "https://jsonbff.com",
     desc: "Beautify, format, and fix JSON data online. A quick utility for developers working with JSON.",
-    radius: 38,
-    color: "#8b5cf6",
+    parent: "linkedin",
+    radius: 35,
+    color: "#c4b5fd",
+    textColor: "#1e1e1e"
+  },
+  {
+    id: "simplelogsearch",
+    label: "Simple Log Search",
+    url: "https://simplelogsearch.com",
+    desc: "A simple tool for searching and analyzing log files quickly.",
+    parent: "linkedin",
+    radius: 35,
+    color: "#a78bfa",
     textColor: "#ffffff"
   },
   {
@@ -119,62 +166,9 @@ const NODES = [
     label: "CEHstudy.com",
     url: "https://cehstudy.com",
     desc: "Study resources for the Certified Ethical Hacker (CEH) certification exam.",
-    radius: 38,
-    color: "#a78bfa",
-    textColor: "#ffffff"
-  },
-  {
-    id: "simplelogsearch",
-    label: "Simple Log Search",
-    url: "https://simplelogsearch.com",
-    desc: "A simple tool for searching and analyzing log files quickly.",
-    radius: 38,
-    color: "#c4b5fd",
-    textColor: "#1e1e1e"
-  },
-  {
-    id: "marineplays",
-    label: "Marine Plays Airsoft",
-    url: "https://youtube.com/@MarinePlaysAirsoft",
-    desc: "YouTube channel — airsoft gameplay and content from a Marine.",
-    radius: 38,
-    color: "#7c3aed",
-    textColor: "#ffffff"
-  },
-  {
-    id: "linkedin",
-    label: "LinkedIn",
-    url: "https://www.linkedin.com/in/chris-pardue/",
-    desc: "Professional profile — connect on LinkedIn for career and networking.",
-    radius: 38,
-    color: "#a78bfa",
-    textColor: "#ffffff"
-  },
-  {
-    id: "crisisactor",
-    label: "Crisis Actor Shirt Store",
-    url: "https://crisisactorshirt.com",
-    desc: "T-shirt shop — crisis actor themed apparel and merchandise.",
-    radius: 38,
+    parent: "linkedin",
+    radius: 35,
     color: "#8b5cf6",
-    textColor: "#ffffff"
-  },
-  {
-    id: "fuddproshop",
-    label: "The Fudd Pro Shop",
-    url: "https://fuddproshop.com",
-    desc: "Pro shop for shooting sports — gear, accessories, and firearms supplies.",
-    radius: 38,
-    color: "#c4b5fd",
-    textColor: "#1e1e1e"
-  },
-  {
-    id: "budget",
-    label: "Stupid Simple Monthly Budget",
-    url: "https://stupidsimplemonthlybudget.com",
-    desc: "A super simple approach to monthly budgeting — track income and expenses without complexity.",
-    radius: 38,
-    color: "#a78bfa",
     textColor: "#ffffff"
   },
   {
@@ -182,17 +176,31 @@ const NODES = [
     label: "GitHub",
     url: "https://github.com/cpardue",
     desc: "GitHub profile — source code, projects, and open source contributions.",
-    radius: 38,
-    color: "#8b5cf6",
+    parent: "linkedin",
+    radius: 35,
+    color: "#c4b5fd",
+    textColor: "#1e1e1e"
+  },
+  
+  // Level 2 children of Marine Plays Airsoft
+  {
+    id: "crisisactor",
+    label: "Crisis Actor Shirt Store",
+    url: "https://crisisactorshirt.com",
+    desc: "T-shirt shop — crisis actor themed apparel and merchandise.",
+    parent: "marineplays",
+    radius: 35,
+    color: "#a78bfa",
     textColor: "#ffffff"
   },
   {
-    id: "mxrecon",
-    label: "MX Recon",
-    url: "https://github.com/cpardue/python3/tree/8ee4ddb7b5b4cfbe7f86345c66c3759ca2a38fc5/mx_recon",
-    desc: "Python tool for MX record reconnaissance and email server analysis.",
-    radius: 38,
-    color: "#a78bfa",
+    id: "fuddproshop",
+    label: "The Fudd Pro Shop",
+    url: "https://fuddproshop.com",
+    desc: "Pro shop for shooting sports — gear, accessories, and firearms supplies.",
+    parent: "marineplays",
+    radius: 35,
+    color: "#8b5cf6",
     textColor: "#ffffff"
   }
 ];
@@ -245,33 +253,43 @@ function worldToScreen(wx, wy) {
 const nodeState = {};
 
 function initPositions() {
-  const childNodes = NODES.filter(n => !n.isCenter);
-  const count = childNodes.length;
-
   // Center node at origin
   nodeState["center"] = { x: 0, y: 0, vx: 0, vy: 0 };
-
-  // Asymmetric positioning with varied distances and angles for 10 nodes
-  const positions = [
-    { angle: -0.4, dist: 280 },   // JSON Beautify - upper right, close
-    { angle: 0.6, dist: 320 },    // CEHstudy - lower right, far
-    { angle: 1.8, dist: 250 },    // SimpleLogSearch - bottom left, close
-    { angle: 2.9, dist: 340 },    // MarinePlays - left, far
-    { angle: 3.8, dist: 290 },    // LinkedIn - upper left, medium
-    { angle: 4.7, dist: 260 },    // CrisisActor - top, close
-    { angle: 5.6, dist: 310 },    // FuddProShop - top right, far
-    { angle: 0.1, dist: 270 },    // Budget - right, medium
-    { angle: 2.2, dist: 380 },    // GitHub - bottom, far
-    { angle: 4.2, dist: 350 }     // MX Recon - upper left, far
-  ];
-
-  childNodes.forEach((node, i) => {
-    const pos = positions[i];
+  
+  // Level 1 nodes - spread around center
+  const level1Nodes = NODES.filter(n => n.parent === "center");
+  level1Nodes.forEach((node, i) => {
+    const angle = (i / level1Nodes.length) * Math.PI * 2 - Math.PI / 2;
+    const dist = 320;
     nodeState[node.id] = {
-      x: Math.cos(pos.angle) * pos.dist,
-      y: Math.sin(pos.angle) * pos.dist,
+      x: Math.cos(angle) * dist,
+      y: Math.sin(angle) * dist,
       vx: 0, vy: 0
     };
+  });
+  
+  // Level 2 nodes - spread around their parents
+  const level2Nodes = NODES.filter(n => n.parent && n.parent !== "center");
+  const parentGroups = {};
+  
+  level2Nodes.forEach(node => {
+    if (!parentGroups[node.parent]) parentGroups[node.parent] = [];
+    parentGroups[node.parent].push(node);
+  });
+  
+  Object.keys(parentGroups).forEach(parentId => {
+    const children = parentGroups[parentId];
+    const parentPos = nodeState[parentId];
+    
+    children.forEach((node, i) => {
+      const angle = (i / children.length) * Math.PI * 2;
+      const dist = 180;
+      nodeState[node.id] = {
+        x: parentPos.x + Math.cos(angle) * dist,
+        y: parentPos.y + Math.sin(angle) * dist,
+        vx: 0, vy: 0
+      };
+    });
   });
 }
 
@@ -279,41 +297,56 @@ initPositions();
 
 // ─── Physics (simple spring + repulsion) ────────────────────────────────
 
-const SPRING_LENGTH = 300;
+const SPRING_LENGTH_L1 = 320;
+const SPRING_LENGTH_L2 = 180;
 const SPRING_STRENGTH = 0.006;
-const REPULSION = 12000;
+const REPULSION = 10000;
 const DAMPING = 0.85;
 const CENTER_PULL = 0.0015;
 
 function simulate() {
-  const nodes = NODES.map(n => ({ id: n.id, ...nodeState[n.id] }));
-
-  // Spring forces (connections to center)
-  for (let i = 1; i < nodes.length; i++) {
+  // Spring forces for level 1 (center to children)
+  NODES.filter(n => n.parent === "center").forEach(node => {
     const a = nodeState["center"];
-    const b = nodes[i];
+    const b = nodeState[node.id];
     const dx = b.x - a.x;
     const dy = b.y - a.y;
     const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-    const force = (dist - SPRING_LENGTH) * SPRING_STRENGTH;
+    const force = (dist - SPRING_LENGTH_L1) * SPRING_STRENGTH;
     const fx = (dx / dist) * force;
     const fy = (dy / dist) * force;
-    nodeState["center"].vx += fx;
-    nodeState["center"].vy += fy;
+    a.vx += fx;
+    a.vy += fy;
     b.vx -= fx;
     b.vy -= fy;
-  }
+  });
+  
+  // Spring forces for level 2 (parent to children)
+  NODES.filter(n => n.parent && n.parent !== "center").forEach(node => {
+    const a = nodeState[node.parent];
+    const b = nodeState[node.id];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+    const force = (dist - SPRING_LENGTH_L2) * SPRING_STRENGTH;
+    const fx = (dx / dist) * force;
+    const fy = (dy / dist) * force;
+    a.vx += fx;
+    a.vy += fy;
+    b.vx -= fx;
+    b.vy -= fy;
+  });
 
   // Repulsion between all nodes
-  for (let i = 0; i < nodes.length; i++) {
-    for (let j = i + 1; j < nodes.length; j++) {
-      const a = nodeState[nodes[i].id];
-      const b = nodeState[nodes[j].id];
+  for (let i = 0; i < NODES.length; i++) {
+    for (let j = i + 1; j < NODES.length; j++) {
+      const a = nodeState[NODES[i].id];
+      const b = nodeState[NODES[j].id];
       const dx = b.x - a.x;
       const dy = b.y - a.y;
       const distSq = dx * dx + dy * dy;
       const dist = Math.sqrt(distSq) || 1;
-      if (dist < 400) {
+      if (dist < 350) {
         const force = REPULSION / distSq;
         const fx = (dx / dist) * force;
         const fy = (dy / dist) * force;
@@ -330,13 +363,13 @@ function simulate() {
   nodeState["center"].vy -= nodeState["center"].y * CENTER_PULL;
 
   // Apply velocity
-  for (const n of NODES) {
+  NODES.forEach(n => {
     const s = nodeState[n.id];
     s.vx *= DAMPING;
     s.vy *= DAMPING;
     s.x += s.vx;
     s.y += s.vy;
-  }
+  });
 }
 
 // ─── Hover & Interaction State ──────────────────────────────────────────
@@ -440,8 +473,8 @@ function drawNode(node) {
   ctx.stroke();
 
   // Label
-  const fontSize = Math.max(10, (node.isCenter ? 14 : 12) * zoom);
-  ctx.font = `${node.isCenter ? "600" : "500"} ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+  const fontSize = Math.max(9, (node.isCenter ? 14 : node.parent === "center" ? 13 : 11) * zoom);
+  ctx.font = `${node.isCenter || node.parent === "center" ? "600" : "500"} ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = node.textColor;
@@ -497,14 +530,18 @@ function draw() {
   drawGridDots();
 
   // Draw connections first (behind nodes)
-  for (let i = 1; i < NODES.length; i++) {
-    drawConnection("center", NODES[i].id);
-  }
+  NODES.forEach(node => {
+    if (node.parent) {
+      drawConnection(node.parent, node.id);
+    }
+  });
 
   // Draw nodes (center last so it's on top)
   const sorted = [...NODES].sort((a, b) => {
     if (a.isCenter) return 1;
     if (b.isCenter) return -1;
+    if (a.parent === "center") return 1;
+    if (b.parent === "center") return -1;
     return 0;
   });
   sorted.forEach(drawNode);
@@ -542,12 +579,12 @@ function updateHoverAnimations() {
       // Other nodes when something is hovered: fade to 60% opacity
       anim.dip += (0 - anim.dip) * 0.1;
       anim.scale += (1 - anim.scale) * 0.1;
-      anim.opacity += (0.6 - anim.opacity) * 0.15; // Fade to 60% over ~300ms
+      anim.opacity += (0.6 - anim.opacity) * 0.15;
     } else {
       // No hover: return to normal
       anim.dip += (0 - anim.dip) * 0.1;
       anim.scale += (1 - anim.scale) * 0.1;
-      anim.opacity += (1 - anim.opacity) * 0.15; // Return to full opacity over ~300ms
+      anim.opacity += (1 - anim.opacity) * 0.15;
     }
   });
 }
